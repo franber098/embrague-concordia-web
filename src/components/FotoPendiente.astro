@@ -1,0 +1,41 @@
+---
+// Lugar reservado para una foto que todavía no está. Nunca se reemplaza por una foto inventada o de stock.
+interface Props {
+  texto?: string;
+  detalle?: string;
+  proporcion?: string; // ej. '4 / 3'
+  pie?: string;
+  class?: string;
+}
+const { texto = 'Foto pendiente', detalle, proporcion = '4 / 3', pie, class: clase } = Astro.props;
+---
+<figure class:list={['pendiente-foto', clase]}>
+  <div class="pendiente-foto__caja" style={`aspect-ratio: ${proporcion}`}>
+    <span class="pendiente">{texto}</span>
+    {detalle && <span class="pendiente-foto__detalle">{detalle}</span>}
+  </div>
+  {pie && <figcaption class="pie">{pie}</figcaption>}
+</figure>
+
+<style>
+  .pendiente-foto {
+    margin: 0;
+  }
+  .pendiente-foto__caja {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--e-2);
+    width: 100%;
+    height: 100%;
+    padding: var(--e-4);
+    border: 2px dashed var(--texto-2);
+    color: var(--texto-2);
+    text-align: center;
+  }
+  .pendiente-foto__detalle {
+    max-width: 32ch;
+    font-size: var(--t-chico);
+    line-height: 1.4;
+  }
+</style>

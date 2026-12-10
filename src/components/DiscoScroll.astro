@@ -1,0 +1,45 @@
+---
+// Indicador de scroll del hero: un disco de embrague simple que gira despacio. Lleva a la sección siguiente.
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+<a class="disco" href={href} aria-label="Bajar a la sección siguiente">
+  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+    <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3" />
+    <circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" />
+    <g fill="currentColor">
+      <rect x="29" y="7" width="6" height="9" rx="1.5" />
+      <rect x="29" y="48" width="6" height="9" rx="1.5" />
+      <rect x="7" y="29" width="9" height="6" rx="1.5" />
+      <rect x="48" y="29" width="9" height="6" rx="1.5" />
+    </g>
+    <circle cx="32" cy="32" r="8" fill="none" stroke="var(--rojo)" stroke-width="4" />
+    <circle cx="32" cy="32" r="2.5" fill="currentColor" />
+  </svg>
+</a>
+
+<style>
+  .disco {
+    display: inline-grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--crema);
+    border-radius: 50%;
+  }
+  .disco svg {
+    animation: girar 9s linear infinite;
+  }
+  @keyframes girar {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .disco svg {
+      animation: none;
+    }
+  }
+</style>

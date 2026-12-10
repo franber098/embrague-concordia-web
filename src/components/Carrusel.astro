@@ -1,0 +1,134 @@
+---
+// Carrusel de fotos que se mueve solo, lento y continuo.
+// - Pausa con el mouse encima, al tocarlo y cuando tiene el foco.
+// - Flechas, arrastre con el mouse y deslizamiento con el dedo.
+// - Con prefers-reduced-motion no se mueve solo (las flechas y el deslizamiento siguen andando).
+// - Cada foto se puede ampliar (Lightbox).
+// Alto fijo: las fotos de época (~960px) nunca se muestran más grandes que su tamaño real.
+import type { ImageMetadata } from 'astro';
+import Foto from './Foto.astro';
+
+interface Props {
+  fotos: { src: ImageMetadata; alt: string }[];
+  etiqueta: string;
+  /** Alto de las fotos en px: [celular, desde 768px]. */
+  alto?: [number, number];
+  /** 1 = hacia la izquierda, -1 = hacia la derecha. */
+  direccion?: 1 | -1;
+  /** px por segundo. */
+  velocidad?: number;
+}
+const { fotos, etiqueta, alto = [220, 300], direccion = 1, velocidad = 28 } = Astro.props;
+const items = fotos.map((f) => ({
+  ...f,
+  ar: f.src.width / f.src.height,
+  sizes: `(min-width: 768px) ${Math.round((alto[1] * f.src.width) / f.src.height)}px, ${Math.round((alto[0] * f.src.width) / f.src.height)}px`,
+}));
+---
+<div
+  class="carrusel"
+  data-carrusel
+  data-direccion={direccion}
+  data-velocidad={velocidad}
+  data-galeria
+  role="region"
+  aria-roledescription="carrusel"
+  aria-label={etiqueta}
+  style={`--alto-m: ${alto[0]}px; --alto-d: ${alto[1]}px`}
+>
+  <div class="carrusel__pista" tabindex="0" aria-label={`${etiqueta}: deslizá para ver más fotos`}>
+    <ul class="carrusel__fila">
+      {
+        items.map((f) => (
+          <li class="carrusel__item" style={`--ar: ${f.ar.toFixed(4)}`}>
+            <Foto src={f.src} alt={f.alt} llenar ampliable aparecer={false} sizes={f.sizes} />
+          </li>
+        ))
+      }
+      {/* Copia para que la vuelta sea continua: oculta a lectores de pantalla y al teclado. */}
+      {
+        items.map((f) => (
+          <li class="carrusel__item" style={`--ar: ${f.ar.toFixed(4)}`} aria-hidden="true">
+            <Foto src={f.src} alt={f.alt} llenar ampliable copia sizes={f.sizes} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="carrusel__controles">
+    <button class="carrusel__flecha" type="button" data-mover="-1" aria-label="Fotos anteriores"><span aria-hidden="true">‹</span></button>
+    <button class="carrusel__flecha" type="button" data-mover="1" aria-label="Fotos siguientes"><span aria-hidden="true">›</span></button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/carrusel.ts';
+</script>
+
+<style>
+  .carrusel {
+    position: relative;
+    min-width: 0; /* dentro de un grid no se estira al ancho de la fila de fotos */
+    --alto: var(--alto-m);
+  }
+  .carrusel__pista {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .carrusel__pista::-webkit-scrollbar {
+    display: none;
+  }
+  .carrusel__pista:active {
+    cursor: grabbing;
+  }
+  .carrusel__fila {
+    display: flex;
+    gap: var(--hueco-mosaico);
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .carrusel__item {
+    flex: none;
+    height: var(--alto);
+    width: calc(var(--alto) * var(--ar));
+  }
+  .carrusel__item :global(img) {
+    -webkit-user-drag: none;
+  }
+  .carrusel__controles {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--e-2);
+    margin-top: var(--e-3);
+    padding-inline: var(--margen);
+  }
+  .carrusel__flecha {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid var(--texto);
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--texto);
+    font-size: 1.9rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .carrusel__flecha:hover {
+    background: var(--texto);
+    color: var(--fondo);
+  }
+  @media (min-width: 768px) {
+    .carrusel {
+      --alto: var(--alto-d);
+    }
+  }
+</style>

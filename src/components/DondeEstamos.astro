@@ -1,0 +1,204 @@
+---
+// "Dónde estamos": mapa de Alvear 975, datos de contacto, fachada y camioneta. Se usa en el inicio y en /contacto.
+import Foto from './Foto.astro';
+import FotoPendiente from './FotoPendiente.astro';
+import Icono from './Icono.astro';
+import fachada from '../assets/fotos/contacto/fachada.jpg';
+import { fotoInstagram } from '../lib/imagenes';
+import {
+  DIRECCION,
+  DIRECCION_TEXTO,
+  MAPA_EMBED,
+  MAPA_COMO_LLEGAR,
+  HORARIOS,
+  TELEFONO_FIJO,
+  WHATSAPP_TEXTO,
+  EMAIL,
+  INSTAGRAM,
+  linkWhatsApp,
+} from '../data/negocio';
+
+interface Props {
+  /** h1 en /contacto, h2 en el inicio. */
+  nivel?: 'h1' | 'h2';
+  id?: string;
+}
+const { nivel = 'h2', id = 'donde-estamos' } = Astro.props;
+const Titulo = nivel;
+const camioneta = fotoInstagram('camioneta_conferencia_autos_clasicos');
+---
+<section class="donde tema-claro seccion" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor">
+    <Titulo id={`${id}-titulo`} class="donde__titulo">Dónde estamos</Titulo>
+
+    <div class="donde__grilla">
+      <div class="donde__mapa">
+        <iframe
+          src={MAPA_EMBED}
+          title={`Mapa: ${DIRECCION_TEXTO}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+
+      <div class="donde__datos">
+        <p class="donde__direccion">{DIRECCION.calle}<span>{DIRECCION.ciudad}, {DIRECCION.provincia}</span></p>
+
+        <dl class="donde__lista">
+          <div>
+            <dt><Icono nombre="reloj" /> Horario</dt>
+            <dd>
+              {HORARIOS.map((h) => (
+                <span class="donde__horario"><strong>{h.dias}</strong> {h.horas.join(' y ')}</span>
+              ))}
+            </dd>
+          </div>
+          <div>
+            <dt><Icono nombre="telefono" /> Teléfono</dt>
+            <dd><a href={`tel:${TELEFONO_FIJO.tel}`}>{TELEFONO_FIJO.texto}</a></dd>
+          </div>
+          <div>
+            <!-- TODO: WhatsApp provisorio (número viejo hackeado). Ver src/data/negocio.ts -->
+            <dt><Icono nombre="chat" /> WhatsApp</dt>
+            <dd><a href={linkWhatsApp()} target="_blank" rel="noopener">{WHATSAPP_TEXTO}</a></dd>
+          </div>
+          <div>
+            <dt><Icono nombre="mail" /> Email</dt>
+            <dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+          </div>
+          <div>
+            <dt><Icono nombre="camara" /> Instagram</dt>
+            <dd><a href={INSTAGRAM.url} target="_blank" rel="noopener">{INSTAGRAM.usuario}</a></dd>
+          </div>
+        </dl>
+
+        <div class="donde__botones">
+          <a class="boton boton--rojo" href={MAPA_COMO_LLEGAR} target="_blank" rel="noopener"><Icono nombre="ubicacion" /> Cómo llegar</a>
+          <a class="boton boton--linea" href={`tel:${TELEFONO_FIJO.tel}`}><Icono nombre="telefono" /> Llamar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="donde__fotos">
+      <Foto
+        src={fachada}
+        alt="Fachada roja, blanca y verde del local de Embrague Concordia en Alvear 975, con el dueño saliendo por la puerta"
+        pie="Nuestro local, en Alvear 975"
+        sizes="(min-width: 768px) 40vw, 100vw"
+        llenar
+        foco="50% 40%"
+        class="donde__foto"
+      />
+      {
+        camioneta ? (
+          <Foto src={camioneta} alt="La camioneta blanca de Embrague Concordia, rotulada en rojo y negro, estacionada de noche frente a un cartel de la empresa" pie="La camioneta de Embrague Concordia" sizes="(min-width: 768px) 40vw, 100vw" llenar foco="50% 50%" class="donde__foto" />
+        ) : (
+          <FotoPendiente
+            class="donde__foto"
+            detalle="Falta la foto de la camioneta (04_instagram/EC__instagram__camioneta_conferencia_autos_clasicos.jpg)"
+            pie="La camioneta de Embrague Concordia"
+          />
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .donde__titulo {
+    font-size: var(--t-xl);
+  }
+  .donde__grilla {
+    display: grid;
+    gap: var(--e-5);
+  }
+  .donde__mapa {
+    min-height: 20rem;
+    border: 3px solid var(--carbon);
+  }
+  .donde__mapa iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 20rem;
+    border: 0;
+  }
+  .donde__direccion {
+    margin-bottom: var(--e-4);
+    font-family: var(--f-titulo);
+    font-size: var(--t-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .donde__direccion span {
+    display: block;
+    margin-top: var(--e-2);
+    font-family: var(--f-dato);
+    font-weight: 700;
+    font-size: var(--t-m);
+    letter-spacing: 0.04em;
+    color: var(--rojo);
+  }
+  .donde__lista {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0 0 var(--e-5);
+  }
+  .donde__lista > div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: var(--e-3);
+    padding-bottom: var(--e-3);
+    border-bottom: 1px solid var(--linea);
+  }
+  .donde__lista dt {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    font-family: var(--f-dato);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .donde__lista dt :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--rojo);
+  }
+  .donde__lista dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .donde__horario {
+    display: block;
+  }
+  .donde__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3);
+  }
+  .donde__fotos {
+    display: grid;
+    gap: var(--e-4);
+    margin-top: var(--e-6);
+  }
+  /* Las dos fotos con la misma proporción, y el pie debajo. */
+  .donde__fotos :global(.donde__foto) {
+    height: auto;
+  }
+  .donde__fotos :global(.donde__foto .foto__marco) {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 768px) {
+    .donde__fotos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1024px) {
+    .donde__grilla {
+      grid-template-columns: 1.25fr 1fr;
+      align-items: stretch;
+    }
+  }
+</style>

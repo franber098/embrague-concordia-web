@@ -1,0 +1,8 @@
+[
+  { "slug": "kits", "nombre": "Kits de embrague" },
+  { "slug": "discos", "nombre": "Discos" },
+  { "slug": "placas", "nombre": "Placas" },
+  { "slug": "crapodinas", "nombre": "Crapodinas" },
+  { "slug": "volantes", "nombre": "Volantes bimasa" },
+  { "slug": "baterias", "nombre": "Baterías" }
+]

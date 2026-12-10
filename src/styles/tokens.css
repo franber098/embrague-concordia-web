@@ -1,0 +1,93 @@
+/* Design tokens — Embrague Concordia.
+   Paleta PROVISORIA (60-30-10): Franco va a proponer otra para no compartir colores con la competencia.
+   Cambiar acá y se actualiza todo el sitio. No agregar colores nuevos. */
+:root {
+  /* Colores base (la paleta completa) */
+  --carbon: #161616;
+  --carbon-2: #1f1f1f;
+  --crema: #ede8e0;
+  --gris: #8a8580;
+  --gris-oscuro: #2a2826;
+  --rojo: #c8202b;
+  --rojo-hover: #a81a23;
+  --blanco: #ffffff; /* solo el header (decisión de Franco: header blanco con el logo de texto) */
+  --gris-claro: #e4e1dc; /* fondo del footer: se distingue del crema de "Dónde estamos" */
+  --rojo-texto: #e5545c; /* rojo para letra chica sobre carbón (5:1). Sobre crema alcanza --rojo (4,7:1) */
+
+  /* Colores por rol: cada sección (.tema-claro / .tema-rojo) los redefine */
+  --fondo: var(--carbon);
+  --superficie: var(--carbon-2);
+  --texto: var(--crema);
+  --texto-2: var(--gris);      /* 5:1 sobre carbón */
+  --linea: var(--gris-oscuro); /* bordes, nunca texto */
+  --acento: var(--rojo);       /* números grandes, rayas, años */
+  --acento-texto: var(--rojo-texto);
+
+  /* Tipografía: mecánica, dura, firme. Cero serif. */
+  --f-titulo: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-dato: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-texto: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+
+  /* Escala tipográfica fluida entre 390px y 1440px */
+  --t-chico: 0.875rem;
+  --t-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --t-m: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --t-l: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --t-xl: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --t-xxl: clamp(3.25rem, 2rem + 6vw, 7.5rem);
+  --t-gigante: clamp(7rem, 4rem + 11vw, 14rem);
+
+  --interlineado: 1.6;
+  --medida: 62ch;
+
+  /* Espaciado */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 1rem;
+  --e-4: 1.5rem;
+  --e-5: 2.5rem;
+  --e-6: 4rem;
+  --e-seccion: clamp(3.5rem, 2.5rem + 4.5vw, 7rem);
+  --margen: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  --ancho-max: 84rem;
+  --hueco-mosaico: clamp(4px, 0.2rem + 0.4vw, 10px);
+
+  /* Forma */
+  --radio: 2px;            /* chapa, no app */
+  --radio-pastilla: 999px; /* solo pastillas de marca y botón flotante */
+  --marco-foto: clamp(5px, 0.3rem + 0.3vw, 10px); /* marco de copia, solo fotos de época */
+
+  /* Movimiento */
+  --dur-aparecer: 800ms;
+  --curva: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --alto-header: 4.5rem;
+}
+
+/* Secciones claras: se invierte el 60-30. */
+.tema-claro {
+  --fondo: var(--crema);
+  --superficie: transparent; /* en claro, sin cajas */
+  --texto: var(--carbon);
+  --texto-2: var(--gris-oscuro); /* 12:1 sobre crema; el gris #8A8580 no llega al AA */
+  --linea: rgb(22 22 22 / 0.18);
+  --acento-texto: var(--rojo);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Bloques rojos: texto crema (4,6:1). */
+.tema-rojo {
+  --fondo: var(--rojo);
+  --texto: var(--crema);
+  --texto-2: var(--crema);
+  --linea: rgb(237 232 224 / 0.45);
+  --acento: var(--crema);
+  --acento-texto: var(--crema);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.tema-oscuro {
+  background: var(--fondo);
+  color: var(--texto);
+}

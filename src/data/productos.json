@@ -1,0 +1,20 @@
+[
+  {
+    "id": "luk-kit-embrague-renault-9",
+    "nombre": "Kit de embrague Renault 9",
+    "marca": "luk",
+    "categoria": "kits",
+    "aplicacion": "Renault 9",
+    "imagen": "luk__kit-embrague-renault9-copia.webp",
+    "provisorio": true
+  },
+  {
+    "id": "dbh-kit-embrague",
+    "nombre": "Kit de embrague",
+    "marca": "dbh",
+    "categoria": "kits",
+    "aplicacion": "A confirmar",
+    "imagen": "dbh__kit-embrague-1.webp",
+    "provisorio": true
+  }
+]

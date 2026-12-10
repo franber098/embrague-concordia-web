@@ -1,0 +1,46 @@
+---
+// Botón flotante de WhatsApp: solo en celular y tablet (en escritorio está en el header).
+import Icono from './Icono.astro';
+import { linkWhatsApp } from '../data/negocio';
+---
+<!-- TODO: WhatsApp provisorio (número viejo hackeado). Ver src/data/negocio.ts -->
+<a class="wa-flotante" href={linkWhatsApp()} target="_blank" rel="noopener">
+  <Icono nombre="chat" />
+  <span>WhatsApp</span>
+</a>
+
+<style>
+  .wa-flotante {
+    position: fixed;
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 3.25rem;
+    padding: 0 1.15rem 0 0.95rem;
+    border-radius: var(--radio-pastilla);
+    background: var(--rojo);
+    color: var(--texto);
+    font-family: var(--f-dato);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.8);
+  }
+  .wa-flotante :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  :global(.menu-abierto) .wa-flotante {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .wa-flotante {
+      display: none;
+    }
+  }
+</style>

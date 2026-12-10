@@ -1,0 +1,258 @@
+---
+// NOSOTROS: la familia primero (decisión de Franco). Foto de familia grande → tres generaciones →
+// quiénes somos + 55 años → línea de tiempo. Sin inventar nombres ni parentescos.
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import LineaTiempo from '../components/LineaTiempo.astro';
+import { ANIOS, RUBROS, linkWhatsApp } from '../data/negocio';
+import { fotoAutomovilismo } from '../lib/imagenes';
+
+import familia from '../assets/fotos/familia/duenos-pared-discos.jpg';
+import duenosFrente from '../assets/fotos/familia/duenos-de-frente.jpg';
+import mostrador from '../assets/fotos/familia/mostrador.jpg';
+import dosSenores from '../assets/fotos/oficio/dos-senores.jpg';
+import manosPrensa from '../assets/fotos/oficio/manos-prensa.jpg';
+import chicoRisa from '../assets/fotos/familia/chico-yunque-risa.jpg';
+import chicoPasillo from '../assets/fotos/familia/chico-pasillo.jpg';
+
+const copas = fotoAutomovilismo('12805788')!;
+const seat = fotoAutomovilismo('12821531')!;
+---
+<Base titulo="Nosotros" descripcion="Embrague Concordia es una empresa familiar de Concordia, Entre Ríos, especialista en embragues desde 1971. Conocé a la familia y su historia.">
+  <!-- La fundación es la familia: primera foto grande, de familia -->
+  <section class="apertura tema-oscuro">
+    <Foto src={familia} alt="La pareja de dueños de Embrague Concordia, de frente junto a la pared de discos, con cajas de kits sobre la mesa" prioridad llenar foco="50% 45%" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" class="apertura__foto" />
+    <div class="apertura__texto contenedor">
+      <h1>Una familia dedicada al embrague</h1>
+      <p class="apertura__bajada">Desde 1971, en Concordia, Entre Ríos.</p>
+    </div>
+  </section>
+
+  <!-- TRES GENERACIONES: época → hoy → la generación nueva -->
+  <section class="generaciones tema-claro seccion" aria-labelledby="generaciones-titulo">
+    <div class="contenedor">
+      <h2 id="generaciones-titulo">Tres generaciones</h2>
+
+      <div class="generacion">
+        <p class="generacion__etiqueta">De época</p>
+        <div class="generacion__fotos generacion__fotos--epoca" data-galeria>
+          <Foto src={copas} alt="Dos señores mayores con copas y trofeos en una galería de campo" pie="Dos señores con sus copas" marco ampliable sizes="(min-width: 768px) 40vw, 90vw" />
+          <Foto src={seat} alt="Dos hombres en un jardín junto al Seat Ibiza amarillo número 53 con «Embrague Concordia» en el paragolpes" pie="Con el Seat Ibiza n°53" marco ampliable sizes="(min-width: 768px) 40vw, 90vw" />
+        </div>
+      </div>
+
+      <div class="generacion">
+        <p class="generacion__etiqueta">Hoy</p>
+        <div class="generacion__fotos generacion__fotos--hoy" data-galeria>
+          <Foto class="h1" src={duenosFrente} alt="Los dueños controlando un pedido detrás de una pila de cajas de kits de embrague" pie="Los dueños en el local · Nombres pendientes" llenar ampliable sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Foto class="h2" src={mostrador} alt="Mujer sonriendo en el mostrador entre cajas de kits de embrague" pie="En el mostrador" llenar foco="35% 50%" ampliable sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Foto class="h3" src={dosSenores} alt="Dos señores conversan mientras arman un plato de embrague" pie="Trabajando juntos" llenar ampliable sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Foto class="h4" src={manosPrensa} alt="Dos pares de manos armando un plato de embrague en una prensa azul" pie="Cuatro manos en la prensa" llenar ampliable sizes="(min-width: 1024px) 50vw, 100vw" />
+        </div>
+      </div>
+
+      <div class="generacion">
+        <p class="generacion__etiqueta">La generación nueva</p>
+        <div class="generacion__fotos generacion__fotos--nueva" data-galeria>
+          <Foto src={chicoRisa} alt="Chico con la camiseta de Argentina levantando un yunque en el taller y riéndose" pie="Fuerza para el yunque" llenar ampliable sizes="(min-width: 1024px) 60vw, 100vw" />
+          <Foto src={chicoPasillo} alt="El mismo chico, de espaldas con la camiseta número 1, caminando por el pasillo del taller" pie="Recorriendo el taller" llenar ampliable sizes="(min-width: 1024px) 40vw, 100vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIÉNES SOMOS + 55 AÑOS -->
+  <section class="quienes tema-claro seccion" aria-labelledby="quienes-titulo">
+    <div class="contenedor quienes__grilla">
+      <div>
+        <h2 id="quienes-titulo">Quiénes somos</h2>
+        <p>
+          Somos una empresa familiar de Concordia. Desde 1971 vendemos, reparamos y reacondicionamos embragues, y
+          fuimos pioneros en la venta y reparación de embragues en la Mesopotamia.
+        </p>
+        <p>
+          No somos un taller mecánico general: nos dedicamos al embrague. Trabajamos con livianos, pesados, agrícolas y
+          máquinas viales, y nuestro lema sigue siendo el mismo: <strong>eficiencia y garantía</strong>.
+        </p>
+        <a class="boton boton--rojo" href={linkWhatsApp('Hola, quería hacer una consulta.')} target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      </div>
+      <div class="quienes__cifra">
+        <p class="cifra"><span class="cifra__numero" data-contador={ANIOS}>{ANIOS}</span><span class="cifra__texto">años<br />de oficio</span></p>
+        <ul class="rubros">{RUBROS.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LÍNEA DE TIEMPO -->
+  <section class="historia tema-oscuro seccion" aria-labelledby="historia-titulo">
+    <div class="contenedor">
+      <h2 id="historia-titulo">De 1971 a hoy</h2>
+      <LineaTiempo />
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/contador.ts';
+</script>
+
+<style>
+  /* ---------- apertura: foto de familia ---------- */
+  .apertura {
+    position: relative;
+    display: grid;
+    min-height: min(calc(100svh - var(--alto-header)), 56rem);
+    overflow: hidden;
+  }
+  .apertura :global(.apertura__foto) {
+    position: absolute;
+    inset: 0;
+  }
+  .apertura::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    background: linear-gradient(to top, rgb(22 22 22 / 0.9), rgb(22 22 22 / 0));
+    pointer-events: none;
+  }
+  .apertura__texto {
+    position: relative;
+    z-index: 1;
+    align-self: end;
+    padding-block: var(--e-6) var(--e-5);
+    color: var(--crema);
+  }
+  .apertura h1 {
+    font-size: var(--t-xxl);
+    max-width: 14ch;
+    margin-bottom: var(--e-2);
+  }
+  .apertura__bajada {
+    font-size: var(--t-m);
+    font-weight: 500;
+    margin: 0;
+  }
+
+  /* ---------- tres generaciones ---------- */
+  .generaciones h2,
+  .quienes h2,
+  .historia h2 {
+    font-size: var(--t-xl);
+  }
+  .generacion {
+    display: grid;
+    gap: var(--e-3);
+    padding-top: var(--e-5);
+    margin-top: var(--e-5);
+    border-top: 3px solid var(--carbon);
+  }
+  .generacion__etiqueta {
+    margin: 0;
+    font-family: var(--f-dato);
+    font-weight: 700;
+    font-size: var(--t-l);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--rojo);
+  }
+  .generacion__fotos {
+    display: grid;
+    gap: var(--hueco-mosaico);
+  }
+  .generacion__fotos--epoca {
+    gap: var(--e-5);
+    align-items: start;
+  }
+  .generacion__fotos--hoy {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 16rem 13rem 16rem;
+  }
+  .generacion__fotos--hoy :global(.h1),
+  .generacion__fotos--hoy :global(.h4) {
+    grid-column: 1 / -1;
+  }
+  .generacion__fotos--nueva {
+    grid-template-rows: 20rem 20rem;
+  }
+
+  /* ---------- quiénes somos ---------- */
+  .quienes {
+    padding-top: 0;
+  }
+  .quienes__grilla {
+    display: grid;
+    gap: var(--e-5);
+    padding-top: var(--e-6);
+    border-top: 3px solid var(--carbon);
+  }
+  .cifra {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--e-3);
+    margin: 0 0 var(--e-4);
+    max-width: none;
+  }
+  .cifra__numero {
+    font-family: var(--f-titulo);
+    font-size: var(--t-gigante);
+    line-height: 0.8;
+    color: var(--rojo);
+    font-variant-numeric: tabular-nums;
+  }
+  .cifra__texto {
+    font-family: var(--f-dato);
+    font-weight: 700;
+    font-size: var(--t-l);
+    line-height: 0.95;
+    text-transform: uppercase;
+    padding-bottom: 0.2em;
+  }
+  .rubros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rubros li {
+    padding: 0.35rem 0.8rem;
+    background: var(--carbon);
+    color: var(--crema);
+    font-family: var(--f-dato);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .generacion__fotos--epoca {
+      grid-template-columns: 1fr 1fr;
+    }
+    .generacion__fotos--hoy {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 20rem 16rem;
+    }
+    .generacion__fotos--hoy :global(.h1) { grid-column: 1; grid-row: 1 / 3; }
+    .generacion__fotos--hoy :global(.h2) { grid-column: 2; grid-row: 1; }
+    .generacion__fotos--hoy :global(.h3) { grid-column: 3; grid-row: 1; }
+    .generacion__fotos--hoy :global(.h4) { grid-column: 2 / 4; grid-row: 2; }
+    .generacion__fotos--nueva {
+      grid-template-columns: 1.6fr 1fr;
+      grid-template-rows: 28rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .generacion {
+      grid-template-columns: 13rem 1fr;
+      gap: var(--e-5);
+    }
+    .quienes__grilla {
+      grid-template-columns: 1.2fr 1fr;
+      gap: var(--e-6);
+      align-items: center;
+    }
+  }
+</style>

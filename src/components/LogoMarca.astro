@@ -1,0 +1,58 @@
+---
+// Logo de una marca: la placa real (05_marcas_logos) si existe; si no, un placeholder tipográfico.
+// No se dibujan ni se recrean logos. Las placas de DBH, Sachs y Corven las arma scripts/preparar-fotos.mjs
+// con el logo oficial sin tocar (sitio de DBH y Wikimedia Commons).
+import { Image } from 'astro:assets';
+import { logoMarca } from '../lib/imagenes';
+
+interface Props {
+  slug: string;
+  nombre: string;
+  /** Alto en px. */
+  alto?: number;
+  class?: string;
+}
+const { slug, nombre, alto = 56, class: clase } = Astro.props;
+const logo = logoMarca(slug);
+const ancho = logo ? Math.round((alto * logo.width) / logo.height) : undefined;
+---
+{
+  logo ? (
+    <Image
+      class:list={['logo-marca', clase]}
+      src={logo}
+      alt={nombre}
+      width={ancho}
+      height={alto}
+      densities={[1, 2]}
+      quality={90}
+      loading="lazy"
+    />
+  ) : (
+    <span class:list={['logo-marca logo-marca--texto', clase]} style={`--alto: ${alto}px`} data-todo="reemplazar por el logo oficial">
+      {nombre}
+    </span>
+  )
+}
+
+<style>
+  .logo-marca {
+    display: block;
+    width: auto;
+    border-radius: var(--radio);
+    box-shadow: 0 0 0 2px var(--crema); /* filete crema: separa la placa del fondo rojo */
+  }
+  .logo-marca--texto {
+    display: inline-grid;
+    place-items: center;
+    height: var(--alto);
+    padding-inline: calc(var(--alto) * 0.45);
+    border: 2px solid currentColor;
+    font-family: var(--f-dato);
+    font-weight: 700;
+    font-size: calc(var(--alto) * 0.42);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>

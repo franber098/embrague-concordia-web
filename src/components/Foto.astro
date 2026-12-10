@@ -1,0 +1,152 @@
+---
+// Foto optimizada con <Picture> (AVIF/WebP + srcset hasta 2400px, calidad 88).
+// - `prioridad`: carga inmediata (solo el hero).
+// - `marco`: marco de copia de papel, SOLO para fotos de época.
+// - `sepia`: foto de época que pasa de sepia a color al entrar (línea de tiempo).
+// - `llenar`: la foto llena su celda recortando (mosaicos y tiras). `foco` = object-position.
+// - `ampliable`: al tocarla se abre en grande (Lightbox). `grupo` agrupa las fotos para pasar con flechas.
+// Fotos de época (≤1200px de origen): nunca se muestran más grandes que su tamaño real.
+// Las fotos actuales nunca se oscurecen ni se desaturan.
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { esFotoDeEpoca } from '../lib/imagenes';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  pie?: string;
+  sizes?: string;
+  prioridad?: boolean;
+  marco?: boolean;
+  sepia?: boolean;
+  llenar?: boolean;
+  foco?: string;
+  aparecer?: boolean;
+  ampliable?: boolean;
+  /** Para copias decorativas (carrusel infinito): oculta a lectores de pantalla y al teclado. */
+  copia?: boolean;
+  class?: string;
+}
+const {
+  src,
+  alt,
+  pie,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  prioridad = false,
+  marco = false,
+  sepia = false,
+  llenar = false,
+  foco = 'center',
+  aparecer = true,
+  ampliable = false,
+  copia = false,
+  class: clase,
+} = Astro.props;
+
+const CALIDAD = 88;
+const epoca = esFotoDeEpoca(src);
+// Anchos de las variantes: nunca más que el original.
+const anchos = [320, 480, 640, 800, 1000, 1280, 1600, 2000, 2400].filter((w) => w < src.width);
+anchos.push(Math.min(src.width, 2400));
+
+let grande: string | undefined;
+if (ampliable) {
+  const img = await getImage({ src, width: Math.min(src.width, epoca ? src.width : 1800), format: 'webp', quality: CALIDAD });
+  grande = img.src;
+}
+// Las fotos de época no se estiran: el ancho máximo en pantalla es su ancho real.
+const estilo = [llenar ? `--foco: ${foco}` : '', epoca && !llenar ? `max-width: ${src.width}px` : ''].filter(Boolean).join(';');
+const Envoltorio = ampliable ? 'button' : 'div';
+---
+<figure
+  class:list={['foto', { 'foto--marco': marco, 'foto--sepia': sepia, 'foto--llenar': llenar, 'foto--epoca': epoca }, clase]}
+  style={estilo || undefined}
+  data-aparecer={aparecer && !prioridad && !copia ? '' : undefined}
+  aria-hidden={copia ? 'true' : undefined}
+>
+  <Envoltorio
+    class="foto__marco"
+    type={ampliable ? 'button' : undefined}
+    data-ampliar={grande}
+    data-alt={ampliable ? alt : undefined}
+    data-pie={ampliable && pie ? pie : undefined}
+    aria-label={ampliable ? `Ver más grande: ${alt}` : undefined}
+    tabindex={copia && ampliable ? -1 : undefined}
+  >
+    <Picture
+      src={src}
+      alt={copia ? '' : alt}
+      formats={['webp']}
+      fallbackFormat="webp"
+      quality={CALIDAD}
+      widths={anchos}
+      sizes={sizes}
+      loading={prioridad ? 'eager' : 'lazy'}
+      fetchpriority={prioridad ? 'high' : 'auto'}
+      decoding={prioridad ? 'sync' : 'async'}
+      layout="none"
+    />
+  </Envoltorio>
+  {pie && <figcaption class="pie">{pie}</figcaption>}
+</figure>
+
+<style>
+  .foto {
+    margin: 0;
+  }
+  .foto__marco {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+  }
+  button.foto__marco {
+    cursor: zoom-in;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  /* Llenar la celda (mosaicos): la foto recorta, no se deforma. */
+  /* La foto ocupa el lugar que queda; el pie (si hay) va debajo. */
+  .foto--llenar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .foto--llenar .foto__marco {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .foto--llenar :global(picture) {
+    height: 100%;
+  }
+  .foto--llenar :global(img) {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--foco, center);
+  }
+  /* Marco de papel, como una copia vieja pegada en el álbum. */
+  .foto--marco :global(picture) {
+    padding: var(--marco-foto);
+    background: var(--crema);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 14px 30px -18px rgb(0 0 0 / 0.9);
+  }
+  /* Sepia → color al entrar. Sin JS o con reduced-motion queda a color. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .foto--sepia :global(img) {
+      filter: sepia(0.85) saturate(0.7);
+      transition: filter 1600ms var(--curva) 200ms;
+    }
+    :global(.js) .foto--sepia:global(.visible) :global(img) {
+      filter: none;
+    }
+  }
+</style>

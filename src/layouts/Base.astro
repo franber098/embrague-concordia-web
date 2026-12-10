@@ -1,0 +1,104 @@
+---
+import '@fontsource/anton/400.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/700-italic.css';
+import '@fontsource-variable/archivo/wght.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import Lightbox from '../components/Lightbox.astro';
+import {
+  NOMBRE,
+  SLOGAN,
+  FUNDACION,
+  DIRECCION,
+  TELEFONO_FIJO,
+  EMAIL,
+  INSTAGRAM,
+  HORARIOS_SCHEMA,
+} from '../data/negocio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Ruta en /public de la imagen para redes (1200x630). La general la genera `npm run logo`. */
+  imagen?: string;
+}
+const { titulo, descripcion, imagen = '/og.jpg' } = Astro.props;
+
+const tituloCompleto = titulo === NOMBRE ? `${NOMBRE} · Especialistas en embragues desde ${FUNDACION}` : `${titulo} · ${NOMBRE}`;
+const ogUrl = new URL(imagen, Astro.site).href;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoPartsStore',
+  name: NOMBRE,
+  slogan: SLOGAN,
+  foundingDate: String(FUNDACION),
+  description: `Empresa familiar de Concordia, Entre Ríos, especialista en embragues desde ${FUNDACION}.`,
+  url: Astro.site?.href,
+  image: ogUrl,
+  telephone: TELEFONO_FIJO.tel,
+  email: EMAIL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: DIRECCION.calle,
+    addressLocality: DIRECCION.ciudad,
+    addressRegion: DIRECCION.provincia,
+    addressCountry: DIRECCION.codigoPais,
+  },
+  openingHoursSpecification: HORARIOS_SCHEMA.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.dias,
+    opens: h.abre,
+    closes: h.cierra,
+  })),
+  sameAs: [INSTAGRAM.url],
+};
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content="#161616" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={NOMBRE} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFlotante />
+    <Lightbox />
+    <script>
+      import '../scripts/aparecer.ts';
+    </script>
+  </body>
+</html>
