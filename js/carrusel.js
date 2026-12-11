@@ -10,7 +10,7 @@
     const items = [...raiz.querySelectorAll('.carrusel__item')];
     const mitad = items.length / 2;
     const direccion = Number(raiz.dataset.direccion ?? 1);
-    const velocidad = Number(raiz.dataset.velocidad ?? 28);
+    const velocidad = Number(raiz.dataset.velocidad ?? 58);
     // Largo de una vuelta: desde la primera foto hasta su copia.
     let vuelta = 0;
     const medir = () => {
