@@ -401,7 +401,8 @@ Tiene todo: componentes, scripts para achicar fotos, logos en vector (`logo-fuen
    - copió solo las tipografías `.woff2`;
    - cambió todas las rutas a **relativas** (`nosotros.html`, `img/…`, `css/…`): ya no hay `/embrague-concordia-web` en ningún link.
 3. Se borró de `main` todo lo de Astro (`src/`, `public/`, `scripts/`, `astro.config.mjs`, `package.json`, `tsconfig.json`, `netlify.toml`) y el workflow de GitHub Actions (no hace falta: GitHub Pages publica la rama `main` tal cual).
-4. Se agregó `.nojekyll` (para que GitHub no toque nada) y un `README.md` que explica qué hay en cada carpeta.
+4. `404.html` tiene una sola excepción a las rutas relativas: un `<base>` con la dirección del sitio publicado, porque GitHub la muestra en cualquier dirección que no existe (por ejemplo `.../a/b/c`) y sin eso no encontraría los estilos ni las fotos.
+5. Se agregó `.nojekyll` (para que GitHub no toque nada) y un `README.md` que explica qué hay en cada carpeta.
 
 ### Cómo se verificó
 - Comparación automática elemento por elemento (posición, tamaño, colores, letras…) entre la versión Astro y la HTML, en las 6 páginas a 390 y 1440 px: **idénticas**

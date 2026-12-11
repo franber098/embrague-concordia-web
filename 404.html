@@ -2,9 +2,10 @@
 <html lang="es-AR">
   <head>
     <meta charset="utf-8" />
-    <script>
-      if (location.hostname.endsWith("github.io")) document.write('<base href="/embrague-concordia-web/">');
-    </script>
+    <!-- ÚNICA EXCEPCIÓN a las rutas relativas: GitHub muestra esta página en cualquier dirección que no exista
+         (por ejemplo .../embrague-concordia-web/a/b/c). Con esta línea, css/, js/ e img/ se buscan siempre
+         en la carpeta del sitio publicado. Si algún día cambia la dirección del sitio, cambiarla acá también. -->
+    <base href="https://franber098.github.io/embrague-concordia-web/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
       document.documentElement.classList.add("js");
@@ -70,7 +71,7 @@
   </head>
   <body>
     <!-- Link oculto para saltar el menú con el teclado -->
-    <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+    <a class="saltar-al-contenido" href="#contenido" onclick="event.preventDefault(); document.getElementById('contenido').focus(); document.getElementById('contenido').scrollIntoView();">Saltar al contenido</a>
     <!-- ================= HEADER (se repite igual en todas las páginas) ================= -->
     <header class="header">
       <div class="header__barra contenedor">
@@ -344,7 +345,7 @@
     </header>
 
     <!-- ================= CONTENIDO DE LA PÁGINA ================= -->
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <section class="seccion contenedor">
         <h1>Esta página no existe</h1>
         <p>Puede que el link esté mal escrito o que la página se haya movido.</p>
