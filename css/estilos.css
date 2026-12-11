@@ -1191,7 +1191,7 @@ button.foto__marco {
   margin: 0;
   padding: var(--e-2) 0;
   list-style: none;
-  animation: correr 45s linear infinite;
+  animation: correr 22s linear infinite;
 }
 .carrusel-marcas:hover .carrusel-marcas__pista {
   animation-play-state: paused;
