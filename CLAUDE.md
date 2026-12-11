@@ -44,10 +44,17 @@ El material fuente (fotos, datos, estructura) está en la carpeta de arriba (`..
 - Sepia → color en la línea de tiempo.
 - Contador hasta 55.
 - Carruseles continuos y lentos (marcas, tira del taller, Automovilismo): pausa en hover, foco y toque; flechas y arrastre; quietos con reduced-motion.
-- Disco de embrague girando lento como indicador de scroll en el hero.
+- Disco de embrague girando lento como indicador de scroll en el hero (dibujo propio en `DiscoSvg.astro`: forros, resortes y centro estriado; no es logo de ninguna marca).
 - Hover suave en tarjetas de producto.
-- NO: scroll secuestrado, smooth-scroll, textos volando, parallax, 3D/WebGL/partículas, cursor custom, loops permanentes (salvo carrusel y disco), preloaders.
+- **Nuevas (decisión de Franco, inspiradas en Graza, Farm Minerals y Lightship):**
+  1. **Franja de datos que corre** debajo del header, en todo el sitio (`FranjaDatos.astro`): carbón, Barlow Condensed 600, textos sacados de `negocio.ts`, loop sin saltos de ~50 s, pausa en hover y al tocar, quieta con reduced-motion. Texto una sola vez para lectores de pantalla.
+  2. **Títulos palabra por palabra**: los h2 de todas las páginas y los h1 con `data-palabras` (`scripts/titulos.ts`). Fade + subida de 0.35em, 500 ms por palabra, 75 ms entre palabras, una sola vez. Frase entera en un span para lectores; las palabras animadas con `aria-hidden`. Solo títulos de texto plano.
+  3. **Collage con profundidad** en /nosotros (tres generaciones) y /automovilismo (Fiat 600): prop `velocidad` de `<Foto>` o `data-profundidad` + `--v`. Velocidad entre −0.1 y +0.12, máx. ±40 px. CSS `animation-timeline: view()` con respaldo en `scripts/profundidad.ts`. Solo ≥768 px; en celular, grilla quieta. No usar `data-velocidad` (es del carrusel).
+  4. **Disco que acompaña el scroll** en el inicio (`DiscoViajero.astro`), solo ≥1024 px: sale del hero, baja por el margen derecho girando (1 vuelta cada 700 px) y se apoya en la franja roja de marcas, al lado del título. Solo `transform`; nunca tapar textos ni botones. En celular/tablet queda el disco chico del hero.
+- Todas lentas y suaves; las que dependen de entrar en pantalla, una sola vez. Sin GSAP.
+- NO: scroll secuestrado, smooth-scroll, textos volando, parallax exagerado (solo el collage suave de arriba), 3D/WebGL/partículas, cursor custom, loops permanentes (salvo carruseles, franja y disco), preloaders.
 - `prefers-reduced-motion` apaga todo. Sin animaciones la página tiene que funcionar y verse bien.
+- Lighthouse móvil: medir con `npm run build` + `astro preview`, nunca con el servidor de desarrollo.
 
 ## Datos: reglas duras
 - **Dirección: Alvear 975, Concordia, Entre Ríos.** Nunca "967" (error de la web vieja y de flyers).
@@ -60,6 +67,8 @@ El material fuente (fotos, datos, estructura) está en la carpeta de arriba (`..
 - Fotos actuales: `npm run fotos` las saca de los originales a 2400px (JPEG q92, una sola vez). Astro genera WebP q88 hasta 2400px (sin AVIF: a esa calidad pesaba más).
 - Fotos de época (≤ ~960px): nunca más grandes que su tamaño real (`max-width` y alturas de carrusel acotadas).
 - Fotos que llenan toda la pantalla en celular: `sizes` con `(max-aspect-ratio: 3/2) 150vh` para que no se sirvan chicas.
+- Heroes a pantalla completa: prop `vertical` de `<Foto>` → en celular parado se sirve un recorte 9:16 del centro (900 px, nítido a 2x y ~100–215 KB en vez de ~470 KB). Nunca `decoding="sync"`.
+- El mapa de Google (~460 KB) se carga recién cuando "Dónde estamos" está por entrar en pantalla.
 - Verificar con Playwright a 2x (`deviceScaleFactor: 2`).
 
 ## Forma de trabajo

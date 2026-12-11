@@ -13,6 +13,7 @@ import {
   WHATSAPP_TEXTO,
   linkWhatsApp,
 } from '../data/negocio';
+import { ruta } from '../lib/ruta';
 ---
 <footer class="footer">
   <div class="contenedor footer__grilla">
@@ -27,7 +28,7 @@ import {
 
     <nav aria-label="Pie de página">
       <ul class="footer__lista">
-        {MENU.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
+        {MENU.map((item) => <li><a href={ruta(item.href)}>{item.texto}</a></li>)}
       </ul>
     </nav>
 

@@ -21,9 +21,9 @@ const seat = fotoAutomovilismo('12821531')!;
 <Base titulo="Nosotros" descripcion="Embrague Concordia es una empresa familiar de Concordia, Entre Ríos, especialista en embragues desde 1971. Conocé a la familia y su historia.">
   <!-- La fundación es la familia: primera foto grande, de familia -->
   <section class="apertura tema-oscuro">
-    <Foto src={familia} alt="La pareja de dueños de Embrague Concordia, de frente junto a la pared de discos, con cajas de kits sobre la mesa" prioridad llenar foco="50% 45%" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" class="apertura__foto" />
+    <Foto src={familia} alt="La pareja de dueños de Embrague Concordia, de frente junto a la pared de discos, con cajas de kits sobre la mesa" prioridad vertical llenar foco="50% 45%" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" class="apertura__foto" />
     <div class="apertura__texto contenedor">
-      <h1>Una familia dedicada al embrague</h1>
+      <h1 data-palabras>Una familia dedicada al embrague</h1>
       <p class="apertura__bajada">Desde 1971, en Concordia, Entre Ríos.</p>
     </div>
   </section>
@@ -36,26 +36,26 @@ const seat = fotoAutomovilismo('12821531')!;
       <div class="generacion">
         <p class="generacion__etiqueta">De época</p>
         <div class="generacion__fotos generacion__fotos--epoca" data-galeria>
-          <Foto src={copas} alt="Dos señores mayores con copas y trofeos en una galería de campo" pie="Dos señores con sus copas" marco ampliable sizes="(min-width: 768px) 40vw, 90vw" />
-          <Foto src={seat} alt="Dos hombres en un jardín junto al Seat Ibiza amarillo número 53 con «Embrague Concordia» en el paragolpes" pie="Con el Seat Ibiza n°53" marco ampliable sizes="(min-width: 768px) 40vw, 90vw" />
+          <Foto src={copas} alt="Dos señores mayores con copas y trofeos en una galería de campo" pie="Dos señores con sus copas" marco ampliable velocidad={-0.06} sizes="(min-width: 768px) 40vw, 90vw" />
+          <Foto src={seat} alt="Dos hombres en un jardín junto al Seat Ibiza amarillo número 53 con «Embrague Concordia» en el paragolpes" pie="Con el Seat Ibiza n°53" marco ampliable velocidad={0.1} sizes="(min-width: 768px) 40vw, 90vw" />
         </div>
       </div>
 
       <div class="generacion">
         <p class="generacion__etiqueta">Hoy</p>
         <div class="generacion__fotos generacion__fotos--hoy" data-galeria>
-          <Foto class="h1" src={duenosFrente} alt="Los dueños controlando un pedido detrás de una pila de cajas de kits de embrague" pie="Los dueños en el local · Nombres pendientes" llenar ampliable sizes="(min-width: 1024px) 50vw, 100vw" />
-          <Foto class="h2" src={mostrador} alt="Mujer sonriendo en el mostrador entre cajas de kits de embrague" pie="En el mostrador" llenar foco="35% 50%" ampliable sizes="(min-width: 1024px) 25vw, 50vw" />
-          <Foto class="h3" src={dosSenores} alt="Dos señores conversan mientras arman un plato de embrague" pie="Trabajando juntos" llenar ampliable sizes="(min-width: 1024px) 25vw, 50vw" />
-          <Foto class="h4" src={manosPrensa} alt="Dos pares de manos armando un plato de embrague en una prensa azul" pie="Cuatro manos en la prensa" llenar ampliable sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Foto class="h1" src={duenosFrente} alt="Los dueños controlando un pedido detrás de una pila de cajas de kits de embrague" pie="Los dueños en el local · Nombres pendientes" llenar ampliable velocidad={-0.05} sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Foto class="h2" src={mostrador} alt="Mujer sonriendo en el mostrador entre cajas de kits de embrague" pie="En el mostrador" llenar foco="35% 50%" ampliable velocidad={0.1} sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Foto class="h3" src={dosSenores} alt="Dos señores conversan mientras arman un plato de embrague" pie="Trabajando juntos" llenar ampliable velocidad={-0.08} sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Foto class="h4" src={manosPrensa} alt="Dos pares de manos armando un plato de embrague en una prensa azul" pie="Cuatro manos en la prensa" llenar ampliable velocidad={0.12} sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
 
       <div class="generacion">
         <p class="generacion__etiqueta">La generación nueva</p>
         <div class="generacion__fotos generacion__fotos--nueva" data-galeria>
-          <Foto src={chicoRisa} alt="Chico con la camiseta de Argentina levantando un yunque en el taller y riéndose" pie="Fuerza para el yunque" llenar ampliable sizes="(min-width: 1024px) 60vw, 100vw" />
-          <Foto src={chicoPasillo} alt="El mismo chico, de espaldas con la camiseta número 1, caminando por el pasillo del taller" pie="Recorriendo el taller" llenar ampliable sizes="(min-width: 1024px) 40vw, 100vw" />
+          <Foto src={chicoRisa} alt="Chico con la camiseta de Argentina levantando un yunque en el taller y riéndose" pie="Fuerza para el yunque" llenar ampliable velocidad={-0.04} sizes="(min-width: 1024px) 60vw, 100vw" />
+          <Foto src={chicoPasillo} alt="El mismo chico, de espaldas con la camiseta número 1, caminando por el pasillo del taller" pie="Recorriendo el taller" llenar ampliable velocidad={0.1} sizes="(min-width: 1024px) 40vw, 100vw" />
         </div>
       </div>
     </div>
@@ -94,6 +94,7 @@ const seat = fotoAutomovilismo('12821531')!;
 
 <script>
   import '../scripts/contador.ts';
+  import '../scripts/profundidad.ts';
 </script>
 
 <style>
@@ -101,7 +102,7 @@ const seat = fotoAutomovilismo('12821531')!;
   .apertura {
     position: relative;
     display: grid;
-    min-height: min(calc(100svh - var(--alto-header)), 56rem);
+    min-height: min(calc(100svh - var(--alto-arriba)), 56rem);
     overflow: hidden;
   }
   .apertura :global(.apertura__foto) {
@@ -227,22 +228,33 @@ const seat = fotoAutomovilismo('12821531')!;
     text-transform: uppercase;
   }
 
+  /* ≥768px: collage algo desordenado a propósito (tamaños y alturas distintas). Al hacer scroll cada
+     foto se desplaza un poco distinto (velocidad en cada <Foto>, máx. ±40px; ver base.css). */
   @media (min-width: 768px) {
     .generacion__fotos--epoca {
       grid-template-columns: 1fr 1fr;
+      padding-bottom: var(--e-5);
     }
+    .generacion__fotos--epoca > :global(:first-child) { rotate: -1.2deg; }
+    .generacion__fotos--epoca > :global(:last-child) { rotate: 1deg; margin-top: var(--e-6); }
     .generacion__fotos--hoy {
-      grid-template-columns: 2fr 1fr 1fr;
-      grid-template-rows: 20rem 16rem;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto auto;
+      gap: var(--e-4);
+      align-items: start;
     }
-    .generacion__fotos--hoy :global(.h1) { grid-column: 1; grid-row: 1 / 3; }
-    .generacion__fotos--hoy :global(.h2) { grid-column: 2; grid-row: 1; }
-    .generacion__fotos--hoy :global(.h3) { grid-column: 3; grid-row: 1; }
-    .generacion__fotos--hoy :global(.h4) { grid-column: 2 / 4; grid-row: 2; }
+    .generacion__fotos--hoy :global(.h1) { grid-column: 1 / 8; grid-row: 1 / 3; height: 34rem; }
+    .generacion__fotos--hoy :global(.h2) { grid-column: 8 / 11; grid-row: 1; height: 15rem; margin-top: var(--e-5); }
+    .generacion__fotos--hoy :global(.h3) { grid-column: 11 / 13; grid-row: 1; height: 19rem; }
+    .generacion__fotos--hoy :global(.h4) { grid-column: 8 / 13; grid-row: 2; height: 14rem; margin-left: var(--e-5); }
     .generacion__fotos--nueva {
       grid-template-columns: 1.6fr 1fr;
-      grid-template-rows: 28rem;
+      grid-template-rows: auto;
+      gap: var(--e-4);
+      align-items: start;
     }
+    .generacion__fotos--nueva > :global(:first-child) { height: 28rem; }
+    .generacion__fotos--nueva > :global(:last-child) { height: 23rem; margin-top: var(--e-6); }
   }
   @media (min-width: 1024px) {
     .generacion {

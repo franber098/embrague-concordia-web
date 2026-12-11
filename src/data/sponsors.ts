@@ -1,6 +1,7 @@
 // Sponsors y eventos (página Automovilismo). Fotos de 04_instagram/ (nombre sin el prefijo EC__instagram__).
 // `fotos`: candidatas en orden; se usa la primera que exista. Si no hay ninguna, se ve "Foto pendiente".
 // `enlace`: vacío a propósito. Por ahora las tarjetas NO linkean a ningún lado (decisión de Franco).
+// TC2000 y el equipo de fútbol se sacaron por completo (decisión de Franco): no van tarjetas vacías.
 
 export interface Sponsor {
   id: string;
@@ -9,7 +10,6 @@ export interface Sponsor {
   fotos: string[];
   alt: string;
   enlace: string;
-  pendiente?: boolean;
 }
 
 export const SPONSORS: Sponsor[] = [
@@ -52,23 +52,5 @@ export const SPONSORS: Sponsor[] = [
     fotos: ['trofeos_sponsors'],
     alt: 'Copas y trofeos con los logos de los sponsors, entre ellos Embrague Concordia',
     enlace: '',
-  },
-  {
-    id: 'tc2000',
-    titulo: 'TC2000 en Concordia',
-    texto: '',
-    fotos: [],
-    alt: '',
-    enlace: '',
-    pendiente: true,
-  },
-  {
-    id: 'futbol',
-    titulo: 'Equipo de fútbol',
-    texto: '',
-    fotos: [],
-    alt: '',
-    enlace: '',
-    pendiente: true,
   },
 ];

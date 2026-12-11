@@ -11,7 +11,7 @@ export interface GrupoCarrera {
   id: string;
   titulo: string;
   texto: string;
-  formato: 'carrusel' | 'carrusel-doble' | 'mosaico';
+  formato: 'carrusel' | 'carrusel-doble' | 'mosaico' | 'collage';
   tema: 'oscuro' | 'claro';
   fotos: FotoCarrera[];
 }
@@ -43,7 +43,7 @@ export const GRUPOS: GrupoCarrera[] = [
     id: 'fiat-600',
     titulo: 'Los Fiat 600',
     texto: 'Muchos Fiat 600 de carrera llevaron nuestro calco en la ventanilla, en el parabrisas o en el techo.',
-    formato: 'mosaico',
+    formato: 'collage', // collage con profundidad (decisión de Franco)
     tema: 'claro',
     fotos: [
       { archivo: '12798969.jpg', alt: 'Fiat 600 plateado número 36 con «Embrague Concordia» en la ventanilla, frente a una casa' },

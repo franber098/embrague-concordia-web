@@ -21,6 +21,7 @@ import {
   INSTAGRAM,
   HORARIOS_SCHEMA,
 } from '../data/negocio';
+import { ruta } from '../lib/ruta';
 
 interface Props {
   titulo: string;
@@ -31,7 +32,7 @@ interface Props {
 const { titulo, descripcion, imagen = '/og.jpg' } = Astro.props;
 
 const tituloCompleto = titulo === NOMBRE ? `${NOMBRE} · Especialistas en embragues desde ${FUNDACION}` : `${titulo} · ${NOMBRE}`;
-const ogUrl = new URL(imagen, Astro.site).href;
+const ogUrl = new URL(ruta(imagen), Astro.site).href;
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 
 const jsonLd = {
@@ -41,7 +42,7 @@ const jsonLd = {
   slogan: SLOGAN,
   foundingDate: String(FUNDACION),
   description: `Empresa familiar de Concordia, Entre Ríos, especialista en embragues desde ${FUNDACION}.`,
-  url: Astro.site?.href,
+  url: new URL(ruta('/'), Astro.site).href,
   image: ogUrl,
   telephone: TELEFONO_FIJO.tel,
   email: EMAIL,
@@ -71,9 +72,9 @@ const jsonLd = {
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
     <meta name="theme-color" content="#161616" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={ruta('/favicon.png')} />
+    <link rel="apple-touch-icon" href={ruta('/apple-touch-icon.png')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
@@ -99,6 +100,7 @@ const jsonLd = {
     <Lightbox />
     <script>
       import '../scripts/aparecer.ts';
+      import '../scripts/titulos.ts';
     </script>
   </body>
 </html>

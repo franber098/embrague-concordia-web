@@ -29,6 +29,22 @@ const tamanio = (img: { width: number; height: number }) => {
   return 'normal';
 };
 
+// Collage con profundidad (Fiat 600): lugar en una grilla de 12 columnas, bajada, giro y velocidad de cada foto.
+// Velocidades entre −0.1 y +0.12 (máx. ±40px). Solo ≥768px; en celular quedan quietas en una grilla.
+const COLLAGE = [
+  { col: '1 / 6', arriba: '0rem', giro: '-1.5deg', v: -0.06 },
+  { col: '6 / 10', arriba: '4rem', giro: '1deg', v: 0.1 },
+  { col: '10 / 13', arriba: '1rem', giro: '-0.6deg', v: -0.1 },
+  { col: '2 / 6', arriba: '1.5rem', giro: '0.8deg', v: 0.12 },
+  { col: '6 / 9', arriba: '5rem', giro: '-1.2deg', v: -0.04 },
+  { col: '9 / 13', arriba: '0rem', giro: '1.4deg', v: 0.08 },
+  { col: '4 / 9', arriba: '2rem', giro: '-0.8deg', v: -0.08 },
+];
+const columnas = (col: string) => {
+  const [a, b] = col.split('/').map((n) => parseInt(n));
+  return b - a;
+};
+
 const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos) }));
 ---
 <Base titulo="Automovilismo y comunidad" descripcion="Desde 1971 Embrague Concordia acompaña al deporte de Concordia: fórmulas, Fiat 600, rally, autódromo, triatlón y encuentros de autos clásicos.">
@@ -37,7 +53,7 @@ const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos
     <div class="contenedor intro__grilla">
       <div class="intro__texto">
         <p class="pie intro__antetitulo">Automovilismo y comunidad</p>
-        <h1>Desde 1971 junto al deporte de Concordia</h1>
+        <h1 data-palabras>Desde 1971 junto al deporte de Concordia</h1>
         <p>
           Durante décadas el calco de Embrague Concordia viajó en fórmulas, Fiat 600, autos de rally y de pista, y se
           quedó en las fotos que los corredores nos regalaron. Acá están todas: {total} fotos de época.
@@ -76,6 +92,21 @@ const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos
           </div>
         )}
 
+        {g.formato === 'collage' && (
+          <div class="contenedor">
+            <ul class="collage" data-galeria>
+              {g.fotos.map((f, j) => {
+                const c = COLLAGE[j % COLLAGE.length];
+                return (
+                  <li class="collage__item" style={`--col: ${c.col}; --arriba: ${c.arriba}; --giro: ${c.giro}; --v: ${c.v}`} data-profundidad>
+                    <Foto src={f.src} alt={f.alt} marco ampliable sizes={`(min-width: 768px) ${Math.min(f.src.width, columnas(c.col) * 115)}px, ${j === 0 ? 92 : 46}vw`} />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
         {g.formato === 'mosaico' && (
           <div class="contenedor">
             <ul class="mosaico" data-galeria>
@@ -106,17 +137,17 @@ const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos
       <ul class="sponsors__grilla" data-galeria>
         {
           sponsors.map((s) => (
-            <li class:list={['sponsor', 'tema-claro', { 'sponsor--pendiente': s.pendiente }]} data-enlace={s.enlace || undefined}>
+            <li class="sponsor tema-claro" data-enlace={s.enlace || undefined}>
               <div class="sponsor__foto">
                 {s.foto ? (
                   <Foto src={s.foto} alt={s.alt} llenar ampliable sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 130vw" />
                 ) : (
-                  <FotoPendiente detalle={s.pendiente ? 'Info y foto pendientes' : 'Falta la foto (04_instagram)'} />
+                  <FotoPendiente detalle="Falta la foto (04_instagram)" />
                 )}
               </div>
               <div class="sponsor__cuerpo">
                 <h3>{s.titulo}</h3>
-                {s.pendiente ? <p class="pendiente">Info pendiente</p> : <p>{s.texto}</p>}
+                <p>{s.texto}</p>
               </div>
             </li>
           ))
@@ -125,6 +156,10 @@ const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos
     </div>
   </section>
 </Base>
+
+<script>
+  import '../scripts/profundidad.ts';
+</script>
 
 <style>
   /* ---------- intro ---------- */
@@ -191,6 +226,41 @@ const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos
     display: flex;
   }
 
+  /* ---------- collage con profundidad ---------- */
+  /* Celular: grilla quieta de dos columnas (la primera foto a lo ancho). */
+  .collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e-3);
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .collage__item:first-child {
+    grid-column: 1 / -1;
+  }
+  .collage__item :global(.foto) {
+    margin-inline: auto;
+  }
+  /* ≥768px: fotos de tamaños distintos, algo desordenadas, sin estirarlas más que su tamaño real. */
+  @media (min-width: 768px) {
+    .collage {
+      grid-template-columns: repeat(12, 1fr);
+      row-gap: var(--e-4);
+      column-gap: var(--e-4);
+      padding-bottom: var(--e-5);
+    }
+    .collage__item,
+    .collage__item:first-child {
+      grid-column: var(--col);
+      margin-top: var(--arriba);
+    }
+    .collage__item :global(.foto) {
+      rotate: var(--giro);
+    }
+  }
+
   /* ---------- mosaico ---------- */
   .mosaico {
     display: grid;
@@ -245,9 +315,11 @@ const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos
   .sponsors__bajada {
     margin: 0 0 var(--e-5);
   }
+  /* Grilla sin huecos con cualquier cantidad de tarjetas: en escritorio filas de 3 y, si la última fila
+     queda incompleta, sus tarjetas se estiran y pasan a ser horizontales (foto a la izquierda, texto a la derecha). */
   .sponsors__grilla {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: 1fr;
     gap: var(--e-4);
     margin: 0;
     padding: 0;
@@ -281,6 +353,46 @@ const sponsors = SPONSORS.map((s) => ({ ...s, foto: primeraFotoInstagram(s.fotos
   }
   .sponsor p {
     margin: 0;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .sponsors__grilla {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .sponsor:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sponsors__grilla {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .sponsor {
+      grid-column: span 2;
+    }
+    .sponsor:nth-child(3n + 1):nth-last-child(2),
+    .sponsor:nth-child(3n + 1):nth-last-child(2) + .sponsor {
+      grid-column: span 3;
+    }
+    .sponsor:nth-child(3n + 1):last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Tarjetas estiradas de la última fila: horizontales, para no agrandar de más la foto. */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .sponsor:last-child:nth-child(odd) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sponsor:nth-child(3n + 1):nth-last-child(2),
+    .sponsor:nth-child(3n + 1):nth-last-child(2) + .sponsor,
+    .sponsor:nth-child(3n + 1):last-child {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
   }
 
   @media (min-width: 1024px) {

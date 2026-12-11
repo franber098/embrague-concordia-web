@@ -5,10 +5,12 @@ import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
 import DiscoScroll from '../components/DiscoScroll.astro';
+import DiscoViajero from '../components/DiscoViajero.astro';
 import TiraTaller from '../components/TiraTaller.astro';
 import CarruselMarcas from '../components/CarruselMarcas.astro';
 import DondeEstamos from '../components/DondeEstamos.astro';
 import { NOMBRE, linkWhatsApp } from '../data/negocio';
+import { ruta } from '../lib/ruta';
 
 import hero from '../assets/fotos/hero/operario-plato.jpg';
 import stock from '../assets/fotos/productos/stock-corven.jpg';
@@ -16,13 +18,13 @@ import stock from '../assets/fotos/productos/stock-corven.jpg';
 <Base titulo={NOMBRE} descripcion="Empresa familiar de Concordia, Entre Ríos. Especialistas en embragues desde 1971: venta, reparación y reacondicionado para livianos, pesados, agrícolas y viales.">
   <!-- HERO: foto real a pantalla completa, solo un degradé abajo para leer el texto -->
   <section class="hero tema-oscuro">
-    <Foto src={hero} alt="Operario sonriente con delantal y anteojos sosteniendo un plato de embrague, con la pared de discos detrás" prioridad llenar foco="55% 30%" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" class="hero__foto" />
+    <Foto src={hero} alt="Operario sonriente con delantal y anteojos sosteniendo un plato de embrague, con la pared de discos detrás" prioridad vertical llenar foco="55% 30%" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" class="hero__foto" />
     <div class="hero__texto contenedor">
-      <h1>Desde 1971, especialistas en embragues</h1>
+      <h1 data-palabras>Desde 1971, especialistas en embragues</h1>
       <p class="hero__bajada">Empresa familiar de Concordia, Entre Ríos.</p>
       <div class="botones">
         <a class="boton boton--rojo" href={linkWhatsApp()} target="_blank" rel="noopener"><Icono nombre="chat" /> Escribinos por WhatsApp</a>
-        <a class="boton boton--crema" href="/productos">Ver productos</a>
+        <a class="boton boton--crema" href={ruta('/productos')}>Ver productos</a>
       </div>
     </div>
     <div class="hero__disco"><DiscoScroll href="#taller" /></div>
@@ -48,7 +50,7 @@ import stock from '../assets/fotos/productos/stock-corven.jpg';
           </p>
           <p><strong>No somos un taller mecánico general: nos dedicamos al embrague.</strong> Si no sabés qué necesitás, te asesoramos.</p>
           <div class="botones">
-            <a class="boton boton--rojo" href="/productos">Ver productos</a>
+            <a class="boton boton--rojo" href={ruta('/productos')}>Ver productos</a>
             <a class="boton boton--linea" href={linkWhatsApp('Hola, quería hacer una consulta sobre un embrague.')} target="_blank" rel="noopener"><Icono nombre="chat" /> Consultanos</a>
           </div>
         </div>
@@ -64,6 +66,7 @@ import stock from '../assets/fotos/productos/stock-corven.jpg';
   </section>
 
   <DondeEstamos />
+  <DiscoViajero />
 </Base>
 
 <style>
@@ -77,7 +80,7 @@ import stock from '../assets/fotos/productos/stock-corven.jpg';
   .hero {
     position: relative;
     display: grid;
-    min-height: calc(100svh - var(--alto-header));
+    min-height: calc(100svh - var(--alto-arriba));
     overflow: hidden;
   }
   .hero :global(.hero__foto) {

@@ -61,6 +61,8 @@
   --dur-aparecer: 800ms;
   --curva: cubic-bezier(0.2, 0.6, 0.2, 1);
   --alto-header: 4.5rem;
+  --alto-franja: 2rem; /* franja de datos que corre debajo del header */
+  --alto-arriba: calc(var(--alto-header) + var(--alto-franja)); /* todo lo que queda pegado arriba */
 }
 
 /* Secciones claras: se invierte el 60-30. */

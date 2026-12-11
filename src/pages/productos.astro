@@ -14,6 +14,7 @@ import marcasData from '../data/marcas.json';
 import categorias from '../data/categorias.json';
 import { linkWhatsApp } from '../data/negocio';
 import { fotoProducto } from '../lib/imagenes';
+import { ruta } from '../lib/ruta';
 
 const marcas = marcasData.filter((m) => m.activa);
 const nombreMarca = (slug: string) => marcas.find((m) => m.slug === slug)?.nombre ?? slug;
@@ -42,7 +43,7 @@ const cantidad = (slug: string) => productos.filter((p) => p.marca === slug).len
           <h1>Productos</h1>
           <p class="catalogo__bajada">Catálogo por consulta: elegí la marca o buscá por vehículo y te respondemos por WhatsApp.</p>
         </div>
-        <form class="buscador" role="search" action="/productos" method="get" data-buscador>
+        <form class="buscador" role="search" action={ruta('/productos')} method="get" data-buscador>
           <label class="solo-lectores" for="q">Buscar por producto, marca o vehículo</label>
           <Icono nombre="buscar" />
           <input id="q" name="q" type="search" placeholder="Buscá por producto, marca o vehículo" autocomplete="off" />
@@ -447,7 +448,7 @@ const cantidad = (slug: string) => productos.filter((p) => p.marca === slug).len
     }
     .marcas {
       position: sticky;
-      top: calc(var(--alto-header) + var(--e-3));
+      top: calc(var(--alto-arriba) + var(--e-3));
       inset: auto;
       z-index: auto;
       width: auto;

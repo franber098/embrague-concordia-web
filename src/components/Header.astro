@@ -1,14 +1,16 @@
 ---
 import logoTexto from '../assets/logo/logo-texto.svg';
 import Icono from './Icono.astro';
+import FranjaDatos from './FranjaDatos.astro';
 import { MENU, NOMBRE, linkWhatsApp } from '../data/negocio';
+import { ruta, rutaSinBase } from '../lib/ruta';
 
-const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
-const esActual = (href: string) => (href === '/' ? ruta === '/' : !href.includes('#') && ruta.startsWith(href));
+const actual = rutaSinBase(Astro.url.pathname);
+const esActual = (href: string) => (href === '/' ? actual === '/' : !href.includes('#') && actual.startsWith(href));
 ---
 <header class="header">
   <div class="header__barra contenedor">
-    <a href="/" class="header__marca" aria-label={`${NOMBRE}, ir al inicio`}>
+    <a href={ruta('/')} class="header__marca" aria-label={`${NOMBRE}, ir al inicio`}>
       <!-- Logo de texto oficial (vector): EMBRAGUE negro, CONCORDIA rojo y la banda verde. Decisión de Franco. -->
       <img src={logoTexto.src} alt="" width={logoTexto.width} height={logoTexto.height} class="header__logo" />
     </a>
@@ -18,7 +20,7 @@ const esActual = (href: string) => (href === '/' ? ruta === '/' : !href.includes
         {
           MENU.map((item) => (
             <li>
-              <a href={item.href} aria-current={esActual(item.href) ? 'page' : undefined}>
+              <a href={ruta(item.href)} aria-current={esActual(item.href) ? 'page' : undefined}>
                 {item.texto}
               </a>
             </li>
@@ -41,6 +43,8 @@ const esActual = (href: string) => (href === '/' ? ruta === '/' : !href.includes
       <span class="solo-lectores">Menú</span>
     </button>
   </div>
+  <!-- Franja de datos: es parte del header, así que también queda pegada arriba. -->
+  <FranjaDatos />
 </header>
 
 <script>

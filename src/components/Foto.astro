@@ -25,6 +25,10 @@ interface Props {
   ampliable?: boolean;
   /** Para copias decorativas (carrusel infinito): oculta a lectores de pantalla y al teclado. */
   copia?: boolean;
+  /** Collage con profundidad: cuánto más rápido (+) o más lento (−) que la página se mueve la foto al hacer scroll (−0.1 a +0.12). Solo ≥768px. */
+  velocidad?: number;
+  /** Hero a pantalla completa: en celular vertical se sirve un recorte vertical (9:16) del centro, nítido y liviano. */
+  vertical?: boolean;
   class?: string;
 }
 const {
@@ -40,6 +44,8 @@ const {
   aparecer = true,
   ampliable = false,
   copia = false,
+  velocidad,
+  vertical = false,
   class: clase,
 } = Astro.props;
 
@@ -55,14 +61,35 @@ if (ampliable) {
   grande = img.src;
 }
 // Las fotos de época no se estiran: el ancho máximo en pantalla es su ancho real.
-const estilo = [llenar ? `--foco: ${foco}` : '', epoca && !llenar ? `max-width: ${src.width}px` : ''].filter(Boolean).join(';');
+const estilo = [
+  llenar ? `--foco: ${foco}` : '',
+  epoca && !llenar ? `max-width: ${src.width}px` : '',
+  velocidad !== undefined ? `--v: ${velocidad}` : '',
+].filter(Boolean).join(';');
 const Envoltorio = ampliable ? 'button' : 'div';
+
+// Recorte vertical para celulares (solo heroes): la foto apaisada a pantalla completa en un celular parado
+// muestra apenas el centro, pero el navegador bajaba el archivo entero de 2400px (~470 KB) y frenaba la carga.
+// El recorte 9:16 tiene la misma nitidez en esa zona y pesa mucho menos.
+let fuenteVertical: string | undefined;
+let apaisada: Awaited<ReturnType<typeof getImage>> | undefined;
+if (vertical) {
+  const maxV = Math.floor((src.height * 9) / 16);
+  const anchosV = [480, 720, 900, 1080].filter((w) => w < maxV);
+  anchosV.push(maxV);
+  const vs = await Promise.all(
+    anchosV.map((w) => getImage({ src, width: w, height: Math.round((w * 16) / 9), fit: 'cover', position: 'centre', format: 'webp', quality: CALIDAD })),
+  );
+  fuenteVertical = vs.map((v, i) => `${v.src} ${anchosV[i]}w`).join(', ');
+  apaisada = await getImage({ src, widths: anchos, format: 'webp', quality: CALIDAD });
+}
 ---
 <figure
   class:list={['foto', { 'foto--marco': marco, 'foto--sepia': sepia, 'foto--llenar': llenar, 'foto--epoca': epoca }, clase]}
   style={estilo || undefined}
   data-aparecer={aparecer && !prioridad && !copia ? '' : undefined}
   aria-hidden={copia ? 'true' : undefined}
+  data-profundidad={velocidad !== undefined ? '' : undefined}
 >
   <Envoltorio
     class="foto__marco"
@@ -73,6 +100,21 @@ const Envoltorio = ampliable ? 'button' : 'div';
     aria-label={ampliable ? `Ver más grande: ${alt}` : undefined}
     tabindex={copia && ampliable ? -1 : undefined}
   >
+    {apaisada ? (
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset={fuenteVertical} sizes="max(100vw, 57vh)" />
+        <source type="image/webp" srcset={apaisada.srcSet.attribute} sizes={sizes} />
+        <img
+          src={apaisada.src}
+          alt={alt}
+          width={src.width}
+          height={src.height}
+          loading={prioridad ? 'eager' : 'lazy'}
+          fetchpriority={prioridad ? 'high' : 'auto'}
+          decoding="async"
+        />
+      </picture>
+    ) : (
     <Picture
       src={src}
       alt={copia ? '' : alt}
@@ -83,9 +125,10 @@ const Envoltorio = ampliable ? 'button' : 'div';
       sizes={sizes}
       loading={prioridad ? 'eager' : 'lazy'}
       fetchpriority={prioridad ? 'high' : 'auto'}
-      decoding={prioridad ? 'sync' : 'async'}
+      decoding="async"
       layout="none"
     />
+    )}
   </Envoltorio>
   {pie && <figcaption class="pie">{pie}</figcaption>}
 </figure>

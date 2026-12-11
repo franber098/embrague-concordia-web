@@ -217,3 +217,162 @@ Pedidos: `MENSAJE_ETAPA3.md` (A, B, C, D) y `MENSAJE_LOGOS.md`.
 - Revisar con Franco los links de `camioneta_1` y `camioneta_con_reinas`, y conseguir una foto de la camioneta en mejor resolución.
 - Cargar más productos: hoy hay solo 2.
 - Etapa 5: pulido y Lighthouse.
+
+## Etapa 4 — Animaciones nuevas elegidas por Franco (10/12/2026)
+
+Franco quería la web más dinámica sin perder lo tradicional y eligió 4 animaciones, inspiradas en Graza, Farm Minerals y Lightship (vistas en Mobbin). Todas son lentas, y las que dependen de entrar en pantalla pasan una sola vez. Con "reducir movimiento" quedan todas quietas. No hay scroll secuestrado ni smooth-scroll, y **no usé GSAP**: alcanzó con CSS, IntersectionObserver y un script chico.
+
+### 1. Franja de datos que corre
+- Es una tira negra de 32px debajo del header blanco, en todo el sitio. Es parte del header, así que también queda pegada arriba.
+- **Textos sacados de `negocio.ts`** (nada inventado): "Alvear 975 · Concordia, Entre Ríos", los horarios abreviados, "Desde 1971", "Especialistas en embragues" y "Consultas por WhatsApp". Los separa un mini disco rojo.
+- **Movimiento:** de derecha a izquierda, una vuelta en 50 segundos. Para que no salte al reiniciar hay dos mitades iguales; Playwright midió las dos en 2331px exactos. Se frena con el mouse encima y con un toque en el celular.
+- **Lectores de pantalla:** leen el texto una sola vez; las copias del loop van ocultas.
+- Archivos: `FranjaDatos.astro` (nuevo) y `Header.astro`. Además, `--alto-franja` y `--alto-arriba` en `tokens.css`, que ajustan el alto del hero, el `scroll-padding` y el panel de Productos.
+
+### 2. Títulos que aparecen palabra por palabra
+- Aplica a todos los h2 y a los títulos grandes de inicio, nosotros y automovilismo.
+- Cada palabra entra con fade y una subida chica (0,35em), en 500ms y con 75ms entre palabra y palabra.
+- **Accesibilidad y SEO:** el título completo sigue estando como texto normal para lectores de pantalla y buscadores. Las palabras animadas son una copia oculta para ellos.
+- Sin JavaScript o con movimiento reducido, el título se ve normal. El título del hero tiene un seguro: si el script fallara, igual aparece a los 1,5 segundos.
+- Archivos: `src/scripts/titulos.ts` (nuevo), `base.css` y `Base.astro`.
+
+### 3. Collage de fotos a distinta velocidad
+- **/nosotros, tres generaciones.** Las fotos de época quedan algo torcidas y a distinta altura, como pegadas en un álbum. "Hoy" pasa a una grilla de 12 columnas con tamaños y alturas distintas, y "La generación nueva" queda desfasada.
+- **/automovilismo.** El bloque de los Fiat 600 pasa a ser un collage: fotos de época con marco, tamaños distintos y giros leves, nunca más grandes que su tamaño real.
+- **Movimiento:** al hacer scroll, cada foto va un poco más rápido o más lento que la página. Las velocidades van de −0,1 a +0,12 y el desplazamiento máximo es de 40px; Playwright midió como mucho 39,96px.
+- **Cómo funciona:** el navegador lo hace solo con CSS (`animation-timeline: view()`), sin JavaScript en cada scroll. Para navegadores que todavía no lo soportan hay un respaldo (`profundidad.ts`).
+- Solo en pantallas de 768px o más. En celular, las fotos quedan quietas en una grilla de dos columnas.
+- El visor de fotos sigue abriendo al tocarlas (probado).
+- **Problemas que aparecieron y arreglé:**
+  - El carrusel ya usaba el atributo `data-velocidad`, así que el mío pasó a llamarse `data-profundidad`.
+  - El minificador metía `animation-timeline` adentro del atajo `animation`, y el navegador lo descartaba. Va en una regla aparte.
+
+### 4. El disco que acompaña el scroll (solo inicio, escritorio ≥1024px)
+- **Disco nuevo, dibujo propio, sin copiar ningún logo:** forros negros con remaches, chapa roja, seis resortes y centro estriado (`DiscoSvg.astro`). Se usa en el hero, en el disco que viaja y como separador de la franja.
+- **Recorrido:**
+  - Arranca donde estaba el disco del hero.
+  - Al bajar, se va en diagonal al margen derecho.
+  - Baja con la página girando según el scroll (una vuelta cada 700px) y cruza la tira del taller y la franja negra.
+  - Se apoya en la franja roja de marcas, a la altura del título, y ahí queda quieto.
+- **Que no tape nada:** viaja por el margen derecho, y si el margen es angosto el disco se achica (en 1024px mide 32px). Playwright lo revisó cada 40px de scroll en 1024, 1280, 1440 y 1920: no toca textos, botones ni flechas, y al final queda a unos 370px del final del texto del título.
+- **Fluido:** en cada cuadro solo cambia `transform`. Las medidas se toman al cargar y al cambiar el tamaño de la ventana.
+- En celular, tablet o con movimiento reducido no aparece y queda el disco chico del hero, como antes.
+- Archivos: `DiscoViajero.astro` y `DiscoSvg.astro` (nuevos), `DiscoScroll.astro` e `index.astro`.
+
+### Verificación con Playwright
+- **390 y 1440px, las 5 páginas:** sin errores en consola y sin scroll horizontal. Los títulos aparecen todos al bajar (4 en inicio, 4 en nosotros, 8 en automovilismo). La franja se frena con hover y con toque.
+- **Movimiento reducido, 390 y 1440:**
+  - la franja queda quieta en "Alvear 975 · Concordia, Entre Ríos";
+  - los títulos se ven completos y sin partir;
+  - el disco del hero queda quieto y no aparece el que viaja;
+  - el collage queda quieto y no hay fotos escondidas.
+- Capturas en `capturas/e4_*`:
+  - inicio en varios puntos del scroll: `e4_inicio_1440_0` a `_2700`;
+  - celular: `e4_*_390_*`;
+  - collages: `e4_nosotros_1440_collage_*` y `e4_auto_1440_collage_*`;
+  - movimiento reducido: `e4_reducido_*`.
+
+### Lighthouse móvil (build + preview)
+
+**Puntajes:**
+
+| Página | Performance | Accesibilidad |
+|---|---|---|
+| Inicio | 87 | 100 |
+| Nosotros | 80 | 100 |
+| Automovilismo | 93 | 100 |
+| Productos | 97 | 98 |
+| Contacto | 100 | 100 |
+
+**Antes de tocar nada.** Comparé con la versión anterior (el último commit, sin las animaciones): inicio ya daba **79–80**. **Las animaciones no bajaron el puntaje.** Las páginas simples, que también tienen la franja y los títulos, dan 97–100.
+
+**Lo que mejoré:**
+- **Hero sin `decoding="sync"`.** Obligaba a decodificar la foto de 2400px antes de pintar.
+- **Recorte vertical del hero para celular** (prop `vertical`). En un celular parado se ve solo el centro de la foto, pero se bajaba el archivo apaisado entero de 2400px (471 KB en /nosotros). Ahora baja un recorte 9:16 de 900px: 100 KB en inicio y 215 KB en nosotros, con la misma nitidez (2,16 píxeles por punto a 2x).
+- **Mapa de Google** (460 KB). Se cargaba al abrir la página aunque esté al final, porque el `loading="lazy"` del navegador igual lo bajaba. Ahora se carga cuando falta poco para verlo. Sin JavaScript se usa un mapa normal dentro de `<noscript>`.
+
+**Lo que queda.** Inicio y nosotros siguen por debajo de 90. Lo que pesa es una tarea larga de cálculo de estilos al cargar, que ya estaba antes. Además, la compu tenía poca memoria durante las pruebas y eso infla los tiempos. Conviene medir de nuevo en la etapa 5 con PageSpeed Insights sobre el sitio publicado.
+
+### Otros
+- El servidor de desarrollo viejo seguía prendido aunque el sistema avisó que lo había frenado: lo apagué. Las pruebas finales se hicieron sobre el build.
+
+### Pendiente
+- Lighthouse ≥90 en inicio y nosotros (etapa 5).
+- La foto de apertura de /nosotros dice "la pareja de dueños", pero en celular el recorte muestra solo a la señora. Esto ya pasaba antes. ¿Elegir otro encuadre u otra foto?
+- Lo pendiente de la etapa 3 sigue igual: WhatsApp, camioneta y productos.
+
+## Urgente — "La página está rota" (diagnóstico, 10/12/2026)
+
+Franco abrió la página y vio imágenes que no cargaban, y al ir al Inicio "se rompía todo".
+
+### Qué pasó
+**El código y las fotos estaban bien.** No faltaba ningún archivo. El problema fue **cómo se estaba abriendo la página**. Hay tres causas posibles, y las tres dan exactamente ese síntoma:
+
+1. **No había ningún servidor prendido.** Al terminar la etapa 4 apagué todos los servidores de prueba que había prendido. Sin servidor, `localhost` no responde y ningún link funciona.
+2. **Una pestaña vieja de la vista previa.** Durante la etapa 4 regeneré `dist` varias veces. Cada build les pone a las fotos un nombre nuevo (por ejemplo, `operario-plato.65loWbSo_1jiuY1.webp`) y borra los viejos. Una pestaña abierta antes del último build sigue pidiendo los nombres viejos, y esas fotos ya no existen.
+3. **Abrir `dist/index.html` con doble clic.** La página queda abierta como archivo (`file:///…`) y no desde un servidor. Lo reproduje con Playwright:
+   - 10 de 39 imágenes rotas;
+   - la página sin estilos;
+   - el menú lleva a una página de error, porque "/" apunta a la raíz del disco C: y no a la web.
+
+   Captura: `capturas/diagnostico_abierto_como_archivo.png`.
+
+### Lo que revisé
+- **Git:** no hay archivos borrados. Solo hay un commit (`ded4f2e`) y los cambios sin subir de la etapa 4.
+- **Carpetas `fotos/historia` y `fotos/instagram`:**
+  - `src/assets/fotos/historia` existió solo en la primera etapa. Después esas fotos pasaron a `src/assets/automovilismo` y ningún código la usa.
+  - Las fotos de Instagram **siempre estuvieron en `src/assets/instagram`**, fuera de `fotos`. Ahí están las 13.
+  - No hizo falta restaurar nada ni correr `npm run fotos`.
+- **Imágenes:** los 21 imports de imágenes en `src/` apuntan a archivos que existen. Las 61 fotos de automovilismo que se piden por nombre están todas.
+- **Build y tipos:** `npm run build` sin errores (6 páginas) y `astro check` con 0 errores.
+- **Playwright, 5 páginas a 390 y 1440px, en desarrollo y en vista previa:**
+  - todas responden 200;
+  - **0 imágenes rotas** (`naturalWidth = 0`) y **0 errores en consola**.
+  - La única imagen "vacía" es la del visor de fotos, que se llena recién al tocar una foto. No es un error.
+- **Links:** probé todos los del menú, el logo, el footer, los botones y las anclas (`/#taller`, `#contenido`). También navegué con clicks reales por el menú: Inicio → Nosotros → Productos → Automovilismo → Contacto → Inicio. Funcionan todos.
+- Capturas: `capturas/arreglo_*_390.png` y `capturas/arreglo_*_1440.png`.
+
+### Cómo ver la página
+- **Mientras se trabaja:** `npm run dev` dentro de `web/` y abrir **http://localhost:4321/**. Se actualiza sola con cada cambio. Si se cierra la terminal, se apaga.
+- **Para ver la versión final:** `npm run build` y después `npm run preview`, y abrir la dirección que muestra (normalmente **http://localhost:4321/**). La terminal tiene que quedar abierta.
+  - Para dejarla prendida sin depender de esta terminal, abrir una ventana aparte de PowerShell en la carpeta `web` y correr ahí `npm run preview`.
+- **Nunca abrir `dist/index.html` con doble clic:** el sitio necesita un servidor.
+- **Después de cada `npm run build`, recargar la pestaña** (Ctrl+F5).
+
+### Cambios de código
+- Ninguno: no había nada roto en el código.
+
+## Cambios de Franco: el disco sigue hasta el footer y sponsors sin tarjetas vacías (11/12/2026)
+
+### 1. El disco que viaja ahora sigue hasta el footer (escritorio, `DiscoViajero.astro`)
+**Recorrido nuevo:**
+1. Sale del hero y se corre en diagonal al carril del margen derecho.
+2. Baja girando por la tira del taller.
+3. Se mete en la franja roja de marcas, junto al título, y queda quieto 220px de scroll.
+4. Sale de ahí y vuelve al carril, agrandándose.
+5. Baja girando por "Dónde estamos".
+6. Se apoya en el footer, abajo a la derecha, debajo de los textos de la última columna y alineado con el borde del contenido. Ahí queda quieto y deja de girar.
+
+**Decisiones:**
+- **Más grande en el segundo tramo, hasta 80px**, según el margen libre de cada pantalla:
+  - a 1440 y 1920 hay lugar y mide 80px;
+  - a 1280 el margen libre es de solo 47px, así que en el carril mide 37px para no pisar la foto de la camioneta ni los datos de contacto, y crece a 80px recién al apoyarse en el footer.
+- **Al salir de marcas pasa por detrás del carrusel de logos**, para no tapar ninguna marca.
+- **Al llegar al footer lo hace en dos pasos:** primero baja por el carril hasta quedar debajo de los textos, y recién ahí se corre hacia adentro. Así no roza "embragueconcordia71@gmail.com" ni "Instagram".
+- **El elemento mide 80px y se achica con `scale`**, en vez de agrandarse desde 56px: así se ve nítido cuando es grande.
+- **Arreglo de paso:** las flechas de los carruseles (por ejemplo, las de la tira del taller) quedaban más a la derecha que el resto del contenido y el disco pasaba por encima. Ahora están alineadas con el borde del contenido (`Carrusel.astro`), lo que también queda más prolijo.
+- Sigue usando solo `transform` en cada cuadro. En celular, tablet o con movimiento reducido no cambia nada.
+
+**Verificación con Playwright (1024, 1280, 1440 y 1920):**
+- Barrido cada 20px de scroll, de arriba hasta el final: **0 roces** con textos, botones, fotos o el mapa, y ningún logo tapado.
+- Solo quedan afuera de esa revisión las fotos que van de borde a borde (hero, tira del taller y foto grande de marcas), que el recorrido cruza por definición.
+- Capturas: `capturas/disco2_{1440|1280}_{hero|llegaMarcas|saleMarcas|bajando|footer}.png`.
+
+### 2. Sponsors sin tarjetas vacías (`/automovilismo`)
+- Saqué por completo "TC2000 en Concordia" y "Equipo de fútbol" de `sponsors.ts`, junto con el campo `pendiente` y su "Info pendiente". Quedan 5 tarjetas.
+- **Grilla sin huecos:**
+  - en escritorio, 3 arriba y 2 abajo; las 2 de abajo son más anchas y horizontales (foto a la izquierda, texto a la derecha), porque sus fotos son verticales y estiradas quedaban enormes;
+  - en tablet, 2 + 2 + 1 a lo ancho;
+  - en celular, una debajo de la otra.
+- Funciona con cualquier cantidad de tarjetas.
+- Capturas: `capturas/sponsors_1440_grilla.png`, `sponsors_800.png` y `sponsors_390.png`.

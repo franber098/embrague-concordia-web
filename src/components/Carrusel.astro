@@ -106,7 +106,9 @@ const items = fotos.map((f) => ({
     justify-content: flex-end;
     gap: var(--e-2);
     margin-top: var(--e-3);
-    padding-inline: var(--margen);
+    /* Alineadas con el borde del contenido (.contenedor), no con el borde de la pantalla: así el carril del
+       disco que viaja queda libre y las flechas quedan en línea con los textos. */
+    padding-inline: max(var(--margen), calc((100% - var(--ancho-max)) / 2 + var(--margen)));
   }
   .carrusel__flecha {
     display: grid;

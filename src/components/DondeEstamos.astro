@@ -33,12 +33,17 @@ const camioneta = fotoInstagram('camioneta_conferencia_autos_clasicos');
 
     <div class="donde__grilla">
       <div class="donde__mapa">
+        <!-- El mapa de Google pesa ~460 KB: se carga recién cuando la sección está por entrar en pantalla
+             (el loading="lazy" del navegador lo bajaba igual al abrir la página y frenaba la foto del inicio). -->
         <iframe
-          src={MAPA_EMBED}
+          data-mapa={MAPA_EMBED}
           title={`Mapa: ${DIRECCION_TEXTO}`}
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen></iframe>
+        <noscript>
+          <iframe src={MAPA_EMBED} title={`Mapa: ${DIRECCION_TEXTO}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </noscript>
       </div>
 
       <div class="donde__datos">
@@ -104,6 +109,26 @@ const camioneta = fotoInstagram('camioneta_conferencia_autos_clasicos');
   </div>
 </section>
 
+<script>
+  // Carga el mapa cuando falta poco para verlo.
+  document.querySelectorAll<HTMLIFrameElement>("iframe[data-mapa]").forEach((mapa) => {
+    const cargar = () => {
+      if (!mapa.src) mapa.src = mapa.dataset.mapa!;
+    };
+    if (!("IntersectionObserver" in window)) return cargar();
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) {
+          cargar();
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    obs.observe(mapa);
+  });
+</script>
+
 <style>
   .donde__titulo {
     font-size: var(--t-xl);
@@ -122,6 +147,10 @@ const camioneta = fotoInstagram('camioneta_conferencia_autos_clasicos');
     height: 100%;
     min-height: 20rem;
     border: 0;
+  }
+  /* Sin JS se usa el iframe del <noscript>. */
+  :global(html:not(.js)) .donde__mapa iframe[data-mapa] {
+    display: none;
   }
   .donde__direccion {
     margin-bottom: var(--e-4);
