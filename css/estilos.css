@@ -1,0 +1,1440 @@
+/* Estilos de todo el sitio — Embrague Concordia.
+   Orden: tipografías → colores y medidas (tokens) → base → componentes que se repiten en varias páginas.
+   Cada página tiene además su propio archivo (inicio.css, nosotros.css, productos.css, automovilismo.css). */
+
+/* ======================================================================
+   TIPOGRAFÍAS (Anton para títulos, Barlow Condensed para datos, Archivo para texto)
+   ====================================================================== */
+
+/* @fontsource/anton/400 */
+/* anton-vietnamese-400-normal */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/anton-vietnamese-400-normal.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309,
+    U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* anton-latin-ext-400-normal */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/anton-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* anton-latin-400-normal */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/anton-latin-400-normal.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* @fontsource/barlow-condensed/600 */
+/* barlow-condensed-vietnamese-600-normal */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../fonts/barlow-condensed-vietnamese-600-normal.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309,
+    U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* barlow-condensed-latin-ext-600-normal */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* barlow-condensed-latin-600-normal */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* @fontsource/barlow-condensed/700 */
+/* barlow-condensed-vietnamese-700-normal */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../fonts/barlow-condensed-vietnamese-700-normal.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309,
+    U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* barlow-condensed-latin-ext-700-normal */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* barlow-condensed-latin-700-normal */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* @fontsource/barlow-condensed/700-italic */
+/* barlow-condensed-vietnamese-700-italic */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../fonts/barlow-condensed-vietnamese-700-italic.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309,
+    U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* barlow-condensed-latin-ext-700-italic */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../fonts/barlow-condensed-latin-ext-700-italic.woff2) format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* barlow-condensed-latin-700-italic */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../fonts/barlow-condensed-latin-700-italic.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* @fontsource-variable/archivo/wght */
+/* archivo-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/archivo-vietnamese-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309,
+    U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* archivo-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/archivo-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* archivo-latin-wght-normal */
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/archivo-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ======================================================================
+   TOKENS: colores, tipografía, espacios (cambiar acá cambia todo el sitio)
+   ====================================================================== */
+
+/* Design tokens — Embrague Concordia.
+   Paleta PROVISORIA (60-30-10): Franco va a proponer otra para no compartir colores con la competencia.
+   Cambiar acá y se actualiza todo el sitio. No agregar colores nuevos. */
+:root {
+  /* Colores base (la paleta completa) */
+  --carbon: #161616;
+  --carbon-2: #1f1f1f;
+  --crema: #ede8e0;
+  --gris: #8a8580;
+  --gris-oscuro: #2a2826;
+  --rojo: #c8202b;
+  --rojo-hover: #a81a23;
+  --blanco: #ffffff; /* solo el header (decisión de Franco: header blanco con el logo de texto) */
+  --gris-claro: #e4e1dc; /* fondo del footer: se distingue del crema de "Dónde estamos" */
+  --rojo-texto: #e5545c; /* rojo para letra chica sobre carbón (5:1). Sobre crema alcanza --rojo (4,7:1) */
+
+  /* Colores por rol: cada sección (.tema-claro / .tema-rojo) los redefine */
+  --fondo: var(--carbon);
+  --superficie: var(--carbon-2);
+  --texto: var(--crema);
+  --texto-2: var(--gris); /* 5:1 sobre carbón */
+  --linea: var(--gris-oscuro); /* bordes, nunca texto */
+  --acento: var(--rojo); /* números grandes, rayas, años */
+  --acento-texto: var(--rojo-texto);
+
+  /* Tipografía: mecánica, dura, firme. Cero serif. */
+  --f-titulo: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-dato: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-texto: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+
+  /* Escala tipográfica fluida entre 390px y 1440px */
+  --t-chico: 0.875rem;
+  --t-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --t-m: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --t-l: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --t-xl: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --t-xxl: clamp(3.25rem, 2rem + 6vw, 7.5rem);
+  --t-gigante: clamp(7rem, 4rem + 11vw, 14rem);
+
+  --interlineado: 1.6;
+  --medida: 62ch;
+
+  /* Espaciado */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 1rem;
+  --e-4: 1.5rem;
+  --e-5: 2.5rem;
+  --e-6: 4rem;
+  --e-seccion: clamp(3.5rem, 2.5rem + 4.5vw, 7rem);
+  --margen: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  --ancho-max: 84rem;
+  --hueco-mosaico: clamp(4px, 0.2rem + 0.4vw, 10px);
+
+  /* Forma */
+  --radio: 2px; /* chapa, no app */
+  --radio-pastilla: 999px; /* solo pastillas de marca y botón flotante */
+  --marco-foto: clamp(5px, 0.3rem + 0.3vw, 10px); /* marco de copia, solo fotos de época */
+
+  /* Movimiento */
+  --dur-aparecer: 800ms;
+  --curva: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --alto-header: 4.5rem;
+  --alto-franja: 2rem; /* franja de datos que corre debajo del header */
+  --alto-arriba: calc(var(--alto-header) + var(--alto-franja)); /* todo lo que queda pegado arriba */
+}
+
+/* Secciones claras: se invierte el 60-30. */
+.tema-claro {
+  --fondo: var(--crema);
+  --superficie: transparent; /* en claro, sin cajas */
+  --texto: var(--carbon);
+  --texto-2: var(--gris-oscuro); /* 12:1 sobre crema; el gris #8A8580 no llega al AA */
+  --linea: rgb(22 22 22 / 0.18);
+  --acento-texto: var(--rojo);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Bloques rojos: texto crema (4,6:1). */
+.tema-rojo {
+  --fondo: var(--rojo);
+  --texto: var(--crema);
+  --texto-2: var(--crema);
+  --linea: rgb(237 232 224 / 0.45);
+  --acento: var(--crema);
+  --acento-texto: var(--crema);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.tema-oscuro {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* ======================================================================
+   BASE: estilos generales
+   ====================================================================== */
+
+/* Estilos base. Mobile-first; breakpoints de referencia: 390 / 768 / 1024 / 1440. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-arriba) + 1rem);
+  /* Sin smooth-scroll a propósito: nada que frene la rueda. */
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--f-texto);
+  font-size: var(--t-base);
+  line-height: var(--interlineado);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulo);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  margin: 0 0 var(--e-4);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--t-xxl);
+}
+h2 {
+  font-size: var(--t-xl);
+}
+h3 {
+  font-size: var(--t-l);
+}
+
+p {
+  margin: 0 0 var(--e-3);
+  max-width: var(--medida);
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rojo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+  border-radius: var(--radio);
+}
+
+::selection {
+  background: var(--rojo);
+  color: var(--crema);
+}
+
+/* ---------- utilidades ---------- */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.seccion {
+  padding-block: var(--e-seccion);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar-al-contenido {
+  position: absolute;
+  left: var(--e-3);
+  top: -100px;
+  z-index: 100;
+  padding: var(--e-2) var(--e-3);
+  background: var(--crema);
+  color: var(--carbon);
+  font-family: var(--f-dato);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.saltar-al-contenido:focus {
+  top: var(--e-3);
+}
+
+/* Dato técnico: horarios, años, marca. Condensada; mayúsculas solo acá, en menú y botones. */
+.dato {
+  font-family: var(--f-dato);
+  font-weight: 600;
+  font-size: var(--t-chico);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-2);
+}
+
+/* ---------- botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  font-family: var(--f-dato);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.boton svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+.boton--rojo {
+  background: var(--rojo);
+  color: var(--crema);
+}
+.boton--rojo:hover {
+  background: var(--rojo-hover);
+}
+.boton--linea {
+  border-color: var(--texto);
+  color: var(--texto);
+  background: transparent;
+}
+.boton--linea:hover {
+  background: var(--texto);
+  color: var(--fondo);
+}
+/* Botón crema sobre bloques rojos o fotos */
+.boton--crema {
+  background: var(--crema);
+  color: var(--carbon);
+}
+.boton--crema:hover {
+  background: var(--carbon);
+  color: var(--crema);
+}
+
+/* Pie de foto: condensada, mayúsculas */
+.pie {
+  margin-top: var(--e-2);
+  font-family: var(--f-dato);
+  font-weight: 600;
+  font-size: var(--t-chico);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--texto-2);
+}
+
+/* Aviso visible de dato pendiente (nunca se inventan datos). */
+.pendiente {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border: 1px dashed var(--texto-2);
+  border-radius: var(--radio);
+  font-family: var(--f-dato);
+  font-size: var(--t-chico);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+/* ---------- aparecer al entrar en pantalla ----------
+   Solo se esconde si hay JS (clase .js en <html>) y el usuario no pidió menos movimiento.
+   Sin JS o con reduced-motion, todo se ve normal. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-aparecer] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-aparecer) var(--curva),
+      transform var(--dur-aparecer) var(--curva);
+  }
+  .js [data-aparecer].visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- títulos palabra por palabra (src/scripts/titulos.ts) ----------
+   Cada palabra entra con fade + subida de 0.35em, 500ms, 75ms de diferencia. Una sola vez.
+   Sin JS o con reduced-motion el título se ve normal. */
+@media (prefers-reduced-motion: no-preference) {
+  .palabras .palabra {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.35em);
+    transition:
+      opacity 500ms var(--curva),
+      transform 500ms var(--curva);
+    transition-delay: calc(var(--i) * var(--paso-palabra, 75ms));
+  }
+  .palabras--visible .palabra {
+    opacity: 1;
+    transform: none;
+  }
+  /* El título del hero se esconde hasta que el script lo parte (evita un parpadeo al cargar).
+     Si el script no corriera, igual aparece a los 1,5 s. */
+  .js h1[data-palabras]:not(.palabras) {
+    opacity: 0;
+    animation: mostrar-titulo 0s linear 1.5s forwards;
+  }
+  .titulos-listos h1[data-palabras]:not(.palabras) {
+    opacity: 1;
+    animation: none;
+  }
+}
+@keyframes mostrar-titulo {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- collage con profundidad (/nosotros y /automovilismo) ----------
+   Cada [data-profundidad] se desplaza un poco más rápido (+) o más lento (−) que la página: como mucho ±40px
+   (velocidad 0.12 → 40px). Con CSS scroll-driven animations; respaldo en src/scripts/profundidad.ts.
+   Solo ≥768px y sin reduced-motion: en celular quedan quietas. Usa `translate`, no `transform`,
+   así no pisa el "aparecer" de las fotos. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-profundidad] {
+      animation: profundidad linear both;
+    }
+    /* Regla aparte y más específica: el minificador mete animation-timeline dentro del atajo
+       `animation`, y ahí el navegador lo descarta. */
+    html [data-profundidad] {
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes profundidad {
+  from {
+    translate: 0 calc(var(--v, 0) * 333px);
+  }
+  to {
+    translate: 0 calc(var(--v, 0) * -333px);
+  }
+}
+
+/* ======================================================================
+   HEADER (blanco, con el logo de texto y el menú)
+   ====================================================================== */
+
+/* Header blanco entero (no un sticker): línea gris fina y sombra suave abajo para separarlo del hero. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--blanco);
+  color: var(--carbon);
+  border-bottom: 1px solid var(--gris-claro);
+  box-shadow: 0 2px 10px rgb(22 22 22 / 0.12);
+}
+.header__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  height: var(--alto-header);
+}
+.header__marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  margin-right: auto;
+  text-decoration: none;
+}
+.header__logo {
+  display: block;
+  width: auto;
+  height: 46px;
+}
+
+/* --- celular: menú desplegable a pantalla completa --- */
+.header__nav {
+  display: none;
+}
+.menu-abierto .header__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  position: fixed;
+  inset: calc(var(--alto-header) + 1px) 0 0 0;
+  padding: var(--e-5) var(--margen);
+  background: var(--blanco);
+  color: var(--carbon);
+  overflow-y: auto;
+}
+.menu-abierto {
+  overflow: hidden;
+}
+.header__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.header__nav li a {
+  display: block;
+  padding: 0.4rem 0;
+  font-family: var(--f-titulo);
+  font-size: var(--t-l);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.header__nav a[aria-current='page'] {
+  color: var(--rojo);
+}
+.header__wa--escritorio {
+  display: none;
+}
+.header__abrir {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--carbon);
+  cursor: pointer;
+}
+.header__abrir .icono-cerrar,
+.header__abrir[aria-expanded='true'] .icono-abrir {
+  display: none;
+}
+.header__abrir[aria-expanded='true'] .icono-cerrar {
+  display: block;
+}
+
+/* --- escritorio --- */
+@media (min-width: 1024px) {
+  .header__logo {
+    height: 54px;
+  }
+  .header__abrir,
+  .header__wa--menu {
+    display: none;
+  }
+  .header__nav,
+  .menu-abierto .header__nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+  }
+  .header__nav ul {
+    display: flex;
+    gap: clamp(1.25rem, 2vw, 2.25rem);
+  }
+  .header__nav li a {
+    padding: 0.4rem 0;
+    font-family: var(--f-dato);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    border-bottom: 2px solid transparent;
+  }
+  .header__nav li a:hover {
+    color: var(--rojo);
+  }
+  .header__nav a[aria-current='page'] {
+    color: var(--carbon);
+    border-bottom-color: var(--rojo);
+  }
+  .header__wa--escritorio {
+    display: inline-flex;
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+  }
+}
+
+/* ======================================================================
+   FRANJA DE DATOS que corre debajo del header
+   ====================================================================== */
+
+.franja {
+  height: var(--alto-franja);
+  overflow: hidden;
+  background: var(--carbon);
+  color: var(--crema);
+  font-family: var(--f-dato);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  line-height: var(--alto-franja);
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+.franja__pista {
+  display: flex;
+  width: max-content;
+}
+.franja__grupo {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.franja__grupo li {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding-left: 1.4rem;
+}
+.franja .franja__sep {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .franja__pista {
+    animation: correr 50s linear infinite;
+  }
+  .franja:hover .franja__pista,
+  .franja.pausada .franja__pista {
+    animation-play-state: paused;
+  }
+}
+/* La pista tiene dos mitades iguales: al llegar a -50% vuelve a 0 sin salto visible. */
+@keyframes correr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ======================================================================
+   FOOTER (gris claro, con el isotipo)
+   ====================================================================== */
+
+/* Footer claro (decisión de Franco): gris claro, todo el texto en carbón, links con hover rojo. */
+.footer {
+  --texto: var(--carbon);
+  --texto-2: var(--carbon);
+  --linea: var(--gris);
+  background: var(--gris-claro);
+  color: var(--carbon);
+  border-top: 3px solid var(--rojo);
+  padding-block: var(--e-6) var(--e-5);
+  padding-bottom: calc(var(--e-5) + 4.5rem); /* lugar para el botón flotante en celular */
+  font-size: var(--t-chico);
+  color: var(--texto-2);
+}
+.footer__grilla {
+  display: grid;
+  gap: var(--e-5);
+}
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.footer__logo img {
+  width: 108px;
+  height: 108px;
+}
+.footer__nombre {
+  font-family: var(--f-titulo);
+  font-size: 1.75rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+.footer__slogan {
+  margin-top: var(--e-3);
+  font-family: var(--f-dato);
+  font-weight: 700;
+  font-size: var(--t-m);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rojo);
+}
+.footer__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-style: normal;
+}
+.footer a {
+  color: var(--texto);
+  text-decoration-color: var(--linea);
+}
+.footer a:hover {
+  color: var(--rojo);
+  text-decoration-color: var(--rojo);
+}
+.footer__legal {
+  margin-top: var(--e-6);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--linea);
+}
+.footer__legal p {
+  margin: 0;
+  max-width: none;
+}
+@media (min-width: 768px) {
+  .footer__grilla {
+    grid-template-columns: 1.4fr 1fr 1.3fr 1.3fr;
+  }
+}
+@media (min-width: 1024px) {
+  .footer {
+    padding-bottom: var(--e-5);
+  }
+}
+
+/* ======================================================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ====================================================================== */
+
+.wa-flotante {
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 3.25rem;
+  padding: 0 1.15rem 0 0.95rem;
+  border-radius: var(--radio-pastilla);
+  background: var(--rojo);
+  color: var(--texto);
+  font-family: var(--f-dato);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.8);
+}
+.wa-flotante svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.menu-abierto .wa-flotante {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .wa-flotante {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   VISOR DE FOTOS (lightbox)
+   ====================================================================== */
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--e-5) var(--margen);
+  border: 0;
+  background: rgb(22 22 22 / 0.96);
+  color: var(--crema);
+}
+.lightbox::backdrop {
+  background: rgb(22 22 22 / 0.8);
+}
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+.lightbox__figura {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--e-3);
+  max-width: 100%;
+}
+/* Nunca más grande que la foto real (las de época miden ~960px). */
+.lightbox__img {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 1400px);
+  max-height: calc(100dvh - 9rem);
+  object-fit: contain;
+}
+.lightbox__pie {
+  max-width: 70ch;
+  text-align: center;
+  color: var(--crema);
+}
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--carbon-2);
+  color: var(--crema);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox__btn:hover {
+  background: var(--rojo);
+}
+.lightbox__cerrar {
+  top: var(--e-3);
+  right: var(--e-3);
+}
+.lightbox__ant,
+.lightbox__sig {
+  top: 50%;
+  translate: 0 -50%;
+}
+.lightbox__ant {
+  left: var(--e-2);
+}
+.lightbox__sig {
+  right: var(--e-2);
+}
+.lightbox--una .lightbox__ant,
+.lightbox--una .lightbox__sig {
+  display: none;
+}
+.lightbox__contador {
+  position: absolute;
+  top: var(--e-4);
+  left: var(--margen);
+  margin: 0;
+  color: var(--crema);
+}
+
+/* ======================================================================
+   FOTOS (marco de época, sepia, llenar la celda)
+   ====================================================================== */
+
+.foto {
+  margin: 0;
+}
+.foto__marco {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+button.foto__marco {
+  cursor: zoom-in;
+}
+.foto img {
+  width: 100%;
+  height: auto;
+}
+/* Llenar la celda (mosaicos): la foto recorta, no se deforma. */
+/* La foto ocupa el lugar que queda; el pie (si hay) va debajo. */
+.foto--llenar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.foto--llenar .foto__marco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.foto--llenar picture {
+  height: 100%;
+}
+.foto--llenar img {
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foco, center);
+}
+/* Marco de papel, como una copia vieja pegada en el álbum. */
+.foto--marco picture {
+  padding: var(--marco-foto);
+  background: var(--crema);
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.4),
+    0 14px 30px -18px rgb(0 0 0 / 0.9);
+}
+/* Sepia → color al entrar. Sin JS o con reduced-motion queda a color. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .foto--sepia img {
+    filter: sepia(0.85) saturate(0.7);
+    transition: filter 1600ms var(--curva) 200ms;
+  }
+  .js .foto--sepia.visible img {
+    filter: none;
+  }
+}
+
+/* ======================================================================
+   FOTO PENDIENTE (placeholder visible)
+   ====================================================================== */
+
+.pendiente-foto {
+  margin: 0;
+}
+.pendiente-foto__caja {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--e-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--e-4);
+  border: 2px dashed var(--texto-2);
+  color: var(--texto-2);
+  text-align: center;
+}
+.pendiente-foto__detalle {
+  max-width: 32ch;
+  font-size: var(--t-chico);
+  line-height: 1.4;
+}
+
+/* ======================================================================
+   LOGOS DE MARCAS (placas)
+   ====================================================================== */
+
+.logo-marca {
+  display: block;
+  width: auto;
+  border-radius: var(--radio);
+  box-shadow: 0 0 0 2px var(--crema); /* filete crema: separa la placa del fondo rojo */
+}
+.logo-marca--texto {
+  display: inline-grid;
+  place-items: center;
+  height: var(--alto);
+  padding-inline: calc(var(--alto) * 0.45);
+  border: 2px solid currentColor;
+  font-family: var(--f-dato);
+  font-weight: 700;
+  font-size: calc(var(--alto) * 0.42);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ======================================================================
+   CARRUSELES DE FOTOS (tira del taller y automovilismo)
+   ====================================================================== */
+
+.carrusel {
+  position: relative;
+  min-width: 0; /* dentro de un grid no se estira al ancho de la fila de fotos */
+  --alto: var(--alto-m);
+}
+.carrusel__pista {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.carrusel__pista::-webkit-scrollbar {
+  display: none;
+}
+.carrusel__pista:active {
+  cursor: grabbing;
+}
+.carrusel__fila {
+  display: flex;
+  gap: var(--hueco-mosaico);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.carrusel__item {
+  flex: none;
+  height: var(--alto);
+  width: calc(var(--alto) * var(--ar));
+}
+.carrusel__item img {
+  -webkit-user-drag: none;
+}
+.carrusel__controles {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+  /* Alineadas con el borde del contenido (.contenedor), no con el borde de la pantalla: así el carril del
+     disco que viaja queda libre y las flechas quedan en línea con los textos. */
+  padding-inline: max(var(--margen), calc((100% - var(--ancho-max)) / 2 + var(--margen)));
+}
+.carrusel__flecha {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--texto);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--texto);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.carrusel__flecha:hover {
+  background: var(--texto);
+  color: var(--fondo);
+}
+@media (min-width: 768px) {
+  .carrusel {
+    --alto: var(--alto-d);
+  }
+}
+
+/* ======================================================================
+   CARRUSEL DE MARCAS
+   ====================================================================== */
+
+.carrusel-marcas {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.carrusel-marcas__pista {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  width: max-content;
+  margin: 0;
+  padding: var(--e-2) 0;
+  list-style: none;
+  animation: correr 45s linear infinite;
+}
+.carrusel-marcas:hover .carrusel-marcas__pista {
+  animation-play-state: paused;
+}
+@keyframes correr {
+  to {
+    /* La mitad del ancho (más medio hueco) = una vuelta exacta. */
+    transform: translateX(calc(-50% - clamp(1.5rem, 3vw, 3rem) / 2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrusel-marcas {
+    mask-image: none;
+  }
+  .carrusel-marcas__pista {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .copia {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   TIRA DE FOTOS DEL TALLER
+   ====================================================================== */
+
+/* Franja negra de separación: el fondo carbón de la sección queda visible arriba y, más ancho, abajo. */
+.tira {
+  background: var(--carbon);
+  padding-block: var(--hueco-mosaico) var(--e-5);
+}
+
+/* ======================================================================
+   DISCO INDICADOR DE SCROLL DEL HERO
+   ====================================================================== */
+
+.disco {
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+}
+.disco svg {
+  animation: girar 9s linear infinite;
+}
+@keyframes girar {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disco svg {
+    animation: none;
+  }
+}
+
+/* ======================================================================
+   DISCO QUE ACOMPAÑA EL SCROLL (solo inicio, escritorio)
+   ====================================================================== */
+
+.disco-viajero {
+  display: none;
+}
+.disco-viaja .disco-viajero {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35));
+}
+.disco-viajero svg {
+  display: block;
+}
+/* Mientras viaja, el disco del hero no se muestra (el viajero arranca en su mismo lugar). */
+.disco-viaja .hero__disco {
+  visibility: hidden;
+}
+/* Al salir de marcas el disco pasa POR DETRÁS del carrusel de logos: así nunca tapa una marca. */
+.disco-viaja .marcas__banda .carrusel-marcas {
+  position: relative;
+  z-index: 41;
+}
+
+/* ======================================================================
+   LÍNEA DE TIEMPO (nosotros)
+   ====================================================================== */
+
+.tiempo {
+  list-style: none;
+  margin: var(--e-5) 0 0;
+  padding: 0 0 0 var(--e-4);
+  border-left: 3px solid var(--rojo);
+  display: grid;
+  gap: var(--e-6);
+}
+.tiempo__hito {
+  display: grid;
+  gap: var(--e-4);
+}
+.placa {
+  display: inline-block;
+  margin-bottom: var(--e-3);
+  padding: 0.08em 0.28em 0;
+  background: var(--rojo);
+  color: var(--crema);
+  font-family: var(--f-dato);
+  font-style: italic;
+  font-weight: 700;
+  font-size: var(--t-xl);
+  line-height: 1;
+}
+.tiempo__texto h3 {
+  margin-bottom: var(--e-2);
+}
+.tiempo__fotos {
+  display: grid;
+  gap: var(--e-4);
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .tiempo__fotos--dos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .tiempo {
+    padding-left: var(--e-5);
+  }
+  .tiempo__hito {
+    grid-template-columns: minmax(14rem, 0.7fr) 1.6fr;
+    gap: var(--e-6);
+  }
+}
+
+/* ======================================================================
+   DÓNDE ESTAMOS (inicio y contacto)
+   ====================================================================== */
+
+.donde__titulo {
+  font-size: var(--t-xl);
+}
+.donde__grilla {
+  display: grid;
+  gap: var(--e-5);
+}
+.donde__mapa {
+  min-height: 20rem;
+  border: 3px solid var(--carbon);
+}
+.donde__mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  border: 0;
+}
+/* Sin JS se usa el iframe del <noscript>. */
+html:not(.js) .donde__mapa iframe[data-mapa] {
+  display: none;
+}
+.donde__direccion {
+  margin-bottom: var(--e-4);
+  font-family: var(--f-titulo);
+  font-size: var(--t-l);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.donde__direccion span {
+  display: block;
+  margin-top: var(--e-2);
+  font-family: var(--f-dato);
+  font-weight: 700;
+  font-size: var(--t-m);
+  letter-spacing: 0.04em;
+  color: var(--rojo);
+}
+.donde__lista {
+  display: grid;
+  gap: var(--e-3);
+  margin: 0 0 var(--e-5);
+}
+.donde__lista > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: var(--e-3);
+  padding-bottom: var(--e-3);
+  border-bottom: 1px solid var(--linea);
+}
+.donde__lista dt {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-family: var(--f-dato);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.donde__lista dt svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--rojo);
+}
+.donde__lista dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.donde__horario {
+  display: block;
+}
+.donde__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+.donde__fotos {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-6);
+}
+/* Las dos fotos con la misma proporción, y el pie debajo. */
+.donde__fotos .donde__foto {
+  height: auto;
+}
+.donde__fotos .donde__foto .foto__marco {
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 768px) {
+  .donde__fotos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .donde__grilla {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: stretch;
+  }
+}

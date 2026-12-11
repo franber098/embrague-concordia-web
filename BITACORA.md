@@ -376,3 +376,53 @@ Franco abrió la página y vio imágenes que no cargaban, y al ir al Inicio "se 
   - en celular, una debajo de la otra.
 - Funciona con cualquier cantidad de tarjetas.
 - Capturas: `capturas/sponsors_1440_grilla.png`, `sponsors_800.png` y `sponsors_390.png`.
+
+---
+
+## Cambio de Astro a HTML común (diciembre 2026)
+
+### Por qué
+Franco quiere poder abrir los archivos y cambiar cosas él mismo, sin instalar nada ni "compilar".
+Con Astro, cada página se armaba a partir de muchos componentes y había que correr un programa para generar la página final.
+Ahora la página **es** directamente lo que está en la carpeta: se edita un `.html`, se sube a GitHub y listo.
+
+### Dónde quedó la versión Astro
+En la rama **`version-astro`** del repositorio (https://github.com/franber098/embrague-concordia-web/tree/version-astro).
+Tiene todo: componentes, scripts para achicar fotos, logos en vector (`logo-fuentes/`), etc. Si algún día se quiere volver, está ahí.
+
+### Cómo se hizo
+1. Se generó el sitio con Astro en modo "un archivo por página" (`automovilismo.html` en vez de `automovilismo/index.html`).
+2. Un script tomó esas páginas y:
+   - las dejó **legibles** (con sangría, sin comprimir) y con comentarios en español marcando las partes (`<!-- HEADER -->`, `<!-- FOOTER -->`…);
+   - sacó todas las marcas internas de Astro (`data-astro-cid-…`) y los nombres raros de clases;
+   - armó el CSS a partir de los archivos originales, **con sus comentarios**: `css/estilos.css` (lo común) + uno por página;
+   - pasó cada script a un archivo de `js/` con nombre claro (menú, franja, títulos, disco, carrusel, collage, productos, lightbox, mapa, contador, aparecer);
+   - renombró las 520 imágenes con nombres legibles (`img/fotos/hero-operario-plato-1280.webp`) — **mismos archivos y misma calidad** que antes;
+   - copió solo las tipografías `.woff2`;
+   - cambió todas las rutas a **relativas** (`nosotros.html`, `img/…`, `css/…`): ya no hay `/embrague-concordia-web` en ningún link.
+3. Se borró de `main` todo lo de Astro (`src/`, `public/`, `scripts/`, `astro.config.mjs`, `package.json`, `tsconfig.json`, `netlify.toml`) y el workflow de GitHub Actions (no hace falta: GitHub Pages publica la rama `main` tal cual).
+4. Se agregó `.nojekyll` (para que GitHub no toque nada) y un `README.md` que explica qué hay en cada carpeta.
+
+### Cómo se verificó
+- Comparación automática elemento por elemento (posición, tamaño, colores, letras…) entre la versión Astro y la HTML, en las 6 páginas a 390 y 1440 px: **idénticas**
+  (la única diferencia era el link "activo" del menú, que se corrigió).
+- El disco que viaja queda en la misma posición que antes en cada punto del scroll.
+- Funcionan: franja que corre, títulos palabra por palabra, collage, carruseles, lightbox, mapa diferido, contador, menú del celular,
+  buscador y filtro por marca (incluido `productos.html?marca=luk`).
+- 0 errores en consola, 0 imágenes rotas, 0 archivos faltantes, todos los links internos responden.
+
+### Cómo editar ahora (qué archivo tocar)
+| Quiero cambiar… | Archivo |
+|---|---|
+| Un texto de una página | el `.html` de esa página |
+| El menú, la franja de datos o el footer | **los 6 `.html`** (están repetidos; usar "buscar y reemplazar en todos") |
+| El número de WhatsApp | los 6 `.html`: buscar `wa.me/5493454284472` |
+| Colores, tipografías, medidas | `css/estilos.css`, sección TOKENS |
+| El diseño de una página | `css/inicio.css`, `nosotros.css`, `productos.css` o `automovilismo.css` |
+| Una animación | el archivo de `js/` con su nombre |
+| Una foto | `img/…` (y el nombre en el `.html`) |
+
+Para probar en la compu: `npx serve .` dentro de la carpeta y abrir la dirección que muestra. **No** abrir con doble clic.
+
+### Pendiente
+- **WhatsApp:** los botones siguen apuntando al número viejo (hackeado). Cambiarlo en las 6 páginas apenas haya número nuevo.
